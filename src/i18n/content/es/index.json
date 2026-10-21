@@ -76,6 +76,20 @@
       }
     ]
   },
+  "aep": {
+    "eyebrow": "Su especialista en Medicare",
+    "h2": "Ya comenzó el Período de Inscripción Anual de Medicare",
+    "items": [
+      "Ya comenzó el Período de Inscripción Anual de Medicare, ¡y tengo excelentes noticias! Ya revisé los cambios de 2027 de su plan actual, y todo se ve favorable para el próximo año.",
+      "Si está contento con su plan actual, <strong>NO HAGA NADA.</strong> Su cobertura continuará en 2027.",
+      "Si desea revisar otras opciones o ver si hay algo mejor disponible, simplemente llámeme o envíeme un mensaje de texto y con gusto lo revisaré con usted."
+    ],
+    "name": "Bret Swope",
+    "role": "Especialista en Medicare",
+    "callNote": "Llame o envíe un texto hoy",
+    "callLabel": "Llamar",
+    "textLabel": "Enviar texto"
+  },
   "trustBar": [
     "Ayuda con Medicare en Utah, con Licencia",
     "Consultas sin Costo",

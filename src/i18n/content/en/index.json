@@ -41,6 +41,20 @@
       { "__href": "/medicare-eligibility-calculator.html", "title": "See when you qualify and your Initial Enrollment Period.", "label": "💼 Eligibility" }
     ]
   },
+  "aep": {
+    "eyebrow": "Your Medicare Specialist",
+    "h2": "Medicare Annual Enrollment Period is here",
+    "items": [
+      "Medicare Annual Enrollment Period is here, and I have great news! I&rsquo;ve already reviewed the 2027 changes to your current plan, and everything looks positive for next year.",
+      "If you are happy with your current plan, <strong>DO NOTHING.</strong> Your coverage will continue into 2027.",
+      "If you would like to review other options or see if there is anything better available, simply call or text me and I&rsquo;d be happy to go over it with you."
+    ],
+    "name": "Bret Swope",
+    "role": "Medicare Specialist",
+    "callNote": "Call or text today",
+    "callLabel": "Call",
+    "textLabel": "Text"
+  },
   "trustBar": [
     "Licensed Utah Medicare Help",
     "No-Cost Consultations",
