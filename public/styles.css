@@ -5734,3 +5734,241 @@ section {
   .aep-contact { flex-direction: column; }
   .aep-btns, .aep-btns a { width: 100%; justify-content: center; }
 }
+
+/* ==========================================================================
+   GOOGLE REVIEWS — header badge (MainLayout.astro) and the homepage
+   "Leave a Google review" button (HomePage.astro, reviews section).
+   Both open GOOGLE_REVIEW_URL (src/consts.ts). Everything is namespaced
+   am-review-* so these rules cannot reach any other element.
+   ========================================================================== */
+
+/* ---------- Header top bar + badge: five gold stars + "Review us on Google" ---------- */
+/* Slim strip above the sticky header (MainLayout.astro). Not sticky itself, so
+   the header's height and the nav row are unchanged. */
+.am-review-bar {
+  background: linear-gradient(90deg, #eff6ff 0%, var(--warm-white) 50%, #eff6ff 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+.am-review-bar__inner {
+  max-width: 1880px; /* line up with .site-header > .container */
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.am-review-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  color: var(--charcoal-soft);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.am-review-badge:hover,
+.am-review-badge:focus-visible {
+  color: var(--mountain-blue);
+  border-color: var(--mountain-blue-light);
+  box-shadow: 0 6px 16px -10px rgba(37, 99, 235, 0.7);
+  transform: translateY(-1px);
+}
+.am-review-badge:focus-visible { outline: 2px solid var(--mountain-blue); outline-offset: 2px; }
+.am-review-badge__stars {
+  display: inline-flex;
+  gap: 1px;
+  color: #f59e0b;
+  font-size: 0.9rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.am-review-badge__stars i { display: inline-block; font-style: normal; }
+
+/* Left-to-right star chase. The script in MainLayout.astro adds .is-chasing
+   (3 runs shortly after load, about 3s in total; 1 run on hover/focus) and
+   removes it when the last star finishes. Nothing moves under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .am-review-badge.is-chasing .am-review-badge__stars i {
+    animation: am-review-chase 0.7s ease-in-out var(--am-review-runs, 1);
+  }
+  .am-review-badge.is-chasing .am-review-badge__stars i:nth-child(2) { animation-delay: 0.09s; }
+  .am-review-badge.is-chasing .am-review-badge__stars i:nth-child(3) { animation-delay: 0.18s; }
+  .am-review-badge.is-chasing .am-review-badge__stars i:nth-child(4) { animation-delay: 0.27s; }
+  .am-review-badge.is-chasing .am-review-badge__stars i:nth-child(5) { animation-delay: 0.36s; }
+}
+@keyframes am-review-chase {
+  0%, 70%, 100% { transform: none; color: #f59e0b; text-shadow: none; }
+  30% { transform: translateY(-2px) scale(1.3); color: #fbbf24; text-shadow: 0 0 6px rgba(251, 191, 36, 0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .am-review-badge { transition: none; }
+  .am-review-badge:hover,
+  .am-review-badge:focus-visible { transform: none; }
+}
+
+/* Phones and tablets: centre it in the strip. */
+@media (max-width: 768px) {
+  .am-review-bar__inner { justify-content: center; }
+}
+
+/* ---------- Homepage reviews: "Leave a Google review" button ---------- */
+.am-review-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+  text-align: center;
+}
+.am-review-cta__prompt {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+
+.am-review-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 11px 22px 11px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  isolation: isolate;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.am-review-btn:hover,
+.am-review-btn:focus-visible { color: #fff; }
+/* Shine sweep, clipped to the pill by its own radius. */
+.am-review-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Soft pulsing gold halo to draw the eye. */
+.am-review-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(251, 191, 36, 0.75);
+  opacity: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.am-review-btn__g {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.am-review-btn__g svg { display: block; }
+.am-review-btn__stars {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+.am-review-btn__stars i {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.am-review-btn:hover,
+.am-review-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(37, 99, 235, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.am-review-btn:focus-visible { outline: 3px solid #0f2f66; outline-offset: 3px; }
+.am-review-btn:active { transform: translateY(0) scale(0.97); }
+.am-review-btn:hover .am-review-btn__g,
+.am-review-btn:focus-visible .am-review-btn__g { transform: rotate(-12deg) scale(1.1); }
+
+/* Stars light up gold one after another on hover/focus. */
+.am-review-btn:hover .am-review-btn__stars i,
+.am-review-btn:focus-visible .am-review-btn__stars i {
+  color: #fbbf24;
+  transform: scale(1.25);
+}
+.am-review-btn__stars i:nth-child(2) { transition-delay: 0.06s; }
+.am-review-btn__stars i:nth-child(3) { transition-delay: 0.12s; }
+.am-review-btn__stars i:nth-child(4) { transition-delay: 0.18s; }
+.am-review-btn__stars i:nth-child(5) { transition-delay: 0.24s; }
+
+/* Star burst on click (sparks are added by the script in HomePage.astro). */
+.am-review-btn__spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #fbbf24;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.7);
+  animation: am-review-spark 0.7s ease-out forwards;
+}
+@keyframes am-review-spark {
+  from { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+  to   { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(180deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .am-review-btn::before { animation: am-review-shine 4s ease-in-out 1.5s infinite; }
+  .am-review-btn::after  { animation: am-review-halo 2.8s ease-out infinite; }
+  .am-review-btn:hover::before { animation-duration: 1.2s; animation-delay: 0s; }
+}
+@keyframes am-review-shine {
+  0%, 60% { background-position: 150% 0; }
+  100%    { background-position: -50% 0; }
+}
+@keyframes am-review-halo {
+  0%   { transform: scale(0.96); opacity: 0.8; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .am-review-btn,
+  .am-review-btn__g,
+  .am-review-btn__stars i { transition: none; }
+  .am-review-btn:hover,
+  .am-review-btn:focus-visible,
+  .am-review-btn:active,
+  .am-review-btn:hover .am-review-btn__g,
+  .am-review-btn:focus-visible .am-review-btn__g,
+  .am-review-btn:hover .am-review-btn__stars i,
+  .am-review-btn:focus-visible .am-review-btn__stars i { transform: none; }
+}
+@media (max-width: 420px) {
+  .am-review-btn { font-size: 0.94rem; padding: 10px 16px 10px 10px; gap: 8px; }
+  .am-review-btn__stars { display: none; }
+}

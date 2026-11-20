@@ -7,6 +7,10 @@ export const PHONE_DISPLAY = '(435) 292-5548';
 export const PHONE_TEL = 'tel:4352925548';
 export const CONTACT_URL = '/contact';
 
+/** Opens Google's "write a review" dialog for the Alta Medicare Business
+ *  Profile. Used by the header review badge and the homepage review button. */
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CT2eqRa82Vo4EBM/review';
+
 /** "Compare Plans Online" — Bret's SunFire consumer quoting/enrollment portal.
  *  External link; UI that uses it opens in a new tab. Swap here only. */
 export const COMPARE_PLANS_URL = 'https://www.sunfirematrix.com/app/consumer/medicareadvocates/5454608/#/';

@@ -89,6 +89,8 @@ export const strings = {
     'header.searchAria': 'Search the site',
     'header.callAria': 'Call AltaMedicare',
     'header.menuAria': 'Toggle menu',
+    'header.reviewLabel': 'Review us on Google',
+    'header.reviewAria': 'Review us on Google (opens in a new tab)',
     // Footer
     'footer.blurb': 'Trusted local Medicare education and guidance for Utah families. Based in Alpine, serving the entire state.',
     'footer.plansHeading': 'Plans',
@@ -159,6 +161,8 @@ export const strings = {
     'header.searchAria': 'Buscar en el sitio',
     'header.callAria': 'Llamar a AltaMedicare',
     'header.menuAria': 'Abrir o cerrar el menú',
+    'header.reviewLabel': 'Califíquenos en Google',
+    'header.reviewAria': 'Califíquenos en Google (se abre en una pestaña nueva)',
     'footer.blurb': 'Educación y orientación local de confianza sobre Medicare para las familias de Utah. Con sede en Alpine, sirviendo a todo el estado.',
     'footer.plansHeading': 'Planes',
     'footer.resourcesHeading': 'Recursos',

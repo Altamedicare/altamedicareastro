@@ -342,7 +342,10 @@
         "quote": "Bret hizo que mi inscripción al cumplir los 65 fuera completamente libre de estrés. Respondía cada pregunta por mensaje de texto en cuestión de minutos. Ya he recomendado a dos vecinos.",
         "author": "— David y Carol H., Lehi"
       }
-    ]
+    ],
+    "ctaPrompt": "¿Bret le ayudó con Medicare? Nos encantaría conocer su opinión.",
+    "ctaLabel": "Deje una reseña en Google",
+    "ctaAria": "Deje una reseña en Google (se abre en una pestaña nueva)"
   },
   "faq": {
     "eyebrow": "Preguntas frecuentes",

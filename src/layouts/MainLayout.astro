@@ -5,7 +5,7 @@ import { getLangFromUrl, t } from '../i18n/locales';
 import { localizeHref } from '../i18n/content';
 import { businessDisclaimers } from '../i18n/compliance';
 import { toPageUrl } from '../i18n/urls';
-import { PHONE_DISPLAY } from '../consts';
+import { PHONE_DISPLAY, GOOGLE_REVIEW_URL } from '../consts';
 
 interface Props {
   title: string;
@@ -178,7 +178,7 @@ const webPage =
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/styles.css?v=47" />
+  <link rel="stylesheet" href="/styles.css?v=48" />
   <link rel="preload" href="/fonts/fa-solid-subset.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fa-subset.css?v=1" />
 
@@ -189,6 +189,23 @@ const webPage =
 <body>
 
 <!-- ================= HEADER ================= -->
+<!-- Slim top bar with the Google review badge. It sits above the sticky header
+     (and scrolls away) because the main header row has no spare width: it is
+     full at phone width and with the full desktop nav. -->
+<div class="am-review-bar">
+  <div class="container am-review-bar__inner">
+    <a
+      class="am-review-badge"
+      href={GOOGLE_REVIEW_URL}
+      target="_blank"
+      rel="noopener"
+      aria-label={t('header.reviewAria', lang)}
+    >
+      <span class="am-review-badge__stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
+      <span class="am-review-badge__label">{t('header.reviewLabel', lang)}</span>
+    </a>
+  </div>
+</div>
 <header class="site-header">
   <div class="container header-inner">
     <a href={href('/')} class="logo">
@@ -460,6 +477,35 @@ const webPage =
 </script>
 
 <script is:inline>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<!-- Header review badge: the stars chase left to right a few times shortly
+     after load (done in about 3s), and once more on hover/focus. -->
+<script is:inline>
+(function(){
+  var badge = document.querySelector('.am-review-badge');
+  if (!badge) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var stars = badge.querySelectorAll('.am-review-badge__stars i');
+  var last = stars[stars.length - 1];
+  var timer = null;
+  function stop(){
+    badge.classList.remove('is-chasing');
+    clearTimeout(timer);
+  }
+  function chase(runs){
+    if (badge.classList.contains('is-chasing')) return;
+    badge.style.setProperty('--am-review-runs', runs);
+    void badge.offsetWidth; // restart the keyframes on a repeat
+    badge.classList.add('is-chasing');
+    // Fallback stop in case animationend never fires (tab hidden, etc.).
+    timer = setTimeout(stop, runs * 700 + 600);
+  }
+  if (last) last.addEventListener('animationend', stop);
+  setTimeout(function(){ chase(3); }, 500);
+  badge.addEventListener('mouseenter', function(){ chase(1); });
+  badge.addEventListener('focus', function(){ chase(1); });
+})();
+</script>
 
 <!-- Inject the home-hero background reel into interior + article headers (one place for all pages). -->
 <script is:inline>
