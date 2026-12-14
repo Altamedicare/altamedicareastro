@@ -41,6 +41,134 @@
     "description": "Una guía en lenguaje sencillo sobre Medicare en {placeName}: cómo funcionan Medicare Advantage, el Seguro Suplementario de Medicare y la Parte D, cuándo inscribirse y ayuda local gratuita de un agente con licencia en Utah.",
     "h1": "Medicare en {placeName}",
     "ledeHtml": "Todo lo que necesita para entender sus opciones de Medicare en {placeName} &mdash; explicado en lenguaje sencillo por un agente local con licencia, y actualizado para {year}.",
+    "local": [
+      {
+        "slug": "utah/utah-county",
+        "title": "Seguro de Medicare en Utah County, Utah | AltaMedicare",
+        "description": "Ayuda con Medicare en Utah County de un agente con licencia con sede en Alpine: qué compañías venden Medicare Advantage aquí, Medigap, la Parte D y la inscripción a los 65.",
+        "h1": "Seguro de Medicare en Utah County, Utah",
+        "ledeHtml": "Orientación local sobre Medicare para Provo, Orem, Lehi, American Fork, Spanish Fork y el resto de Utah County &mdash; de un agente con licencia que vive y trabaja aquí, actualizada para {year}.",
+        "sections": [
+          {
+            "h2": "Un agente de Medicare con sede en Utah County",
+            "parasHtml": [
+              "AltaMedicare es una agencia independiente de Medicare en Alpine, en el extremo norte de Utah County. <a href=\"/about.html\">Bret Swope</a>, el agente con licencia que la fundó, trabaja con personas de todo el condado &mdash; Lehi, Saratoga Springs, Eagle Mountain, American Fork, Highland, Pleasant Grove, Lindon, Vineyard, Orem, Provo, Springville, Mapleton, Spanish Fork y Payson &mdash; por teléfono, por video o en persona, como usted prefiera.",
+              "Alpine es nuestra única ubicación; no tenemos una oficina en cada ciudad. Lo que usted recibe a cambio es una persona local que contesta su propio teléfono, le explica sus opciones en lenguaje sencillo y le ayuda a inscribirse si así lo decide. Esa ayuda no tiene costo: a los agentes les pagan las compañías de seguros, y su prima es la misma ya sea que se inscriba con un agente o por su cuenta. <a href=\"/contact.html\">Haga una pregunta o programe una conversación</a>. ¿Vive más cerca del valle? Consulte la <a href=\"/utah/salt-lake-county.html\">guía de Salt Lake County</a>."
+            ]
+          },
+          {
+            "h2": "Lo que realmente cambia cuando usted vive en Utah County",
+            "parasHtml": [
+              "Medicare es un programa federal, así que la elegibilidad, los períodos de inscripción y lo que cubren la Parte A y la Parte B son idénticos en Provo y en Portland. Hay dos cosas que también son iguales en todo Utah: los <a href=\"/utah/part-d.html\">planes independientes de medicamentos de la Parte D</a> entre los que puede elegir, y lo que cubre cada plan con letra del <a href=\"/utah/medicare-supplement.html\">Seguro Suplementario de Medicare (Medigap)</a>.",
+              "Lo que sí es verdaderamente local es <strong>Medicare Advantage</strong>, porque esos planes se aprueban condado por condado. Según los datos de CMS de julio de 2026, ocho organizaciones ofrecen planes individuales de Medicare Advantage en Utah County: Aetna Medicare, American Health Advantage of Utah, HealthSpring, Humana, Molina Healthcare of Utah &amp; Idaho, Regence BlueCross BlueShield of Utah, Select Health y UnitedHealthcare. Es una menos que en el vecino Salt Lake County &mdash; Devoted Health no se ofrece aquí, y HealthSpring vende solo un PPO en Utah County. Nuestra <a href=\"/utah/utah-county/medicare-advantage.html\">guía de Medicare Advantage en Utah County</a> muestra cuáles ofrecen un HMO, un PPO o ambos. La lista cambia cada año del plan, así que tómela como punto de partida y confirme lo que está disponible en su propio domicilio."
+            ]
+          },
+          {
+            "h2": "Sus médicos y hospitales van antes que la prima",
+            "parasHtml": [
+              "La mayor parte de la atención hospitalaria en Utah County pasa por unos pocos sistemas: Intermountain Health (Utah Valley Hospital en Provo, American Fork Hospital, Orem Community Hospital y Spanish Fork Hospital), MountainStar Healthcare (Timpanogos Regional Hospital en Orem y Mountain View Hospital en Payson) y Holy Cross Hospital &ndash; Mountain Point, de CommonSpirit, en Lehi. Muchos residentes también acuden a médicos de Revere Health, el grupo de clínicas propiedad de médicos con sede en Provo.",
+              "Por qué importa: con Medicare Original y una póliza Medigap usted puede usar cualquier proveedor que acepte Medicare, así que la pregunta nunca surge. Con un plan Medicare Advantage es la primera pregunta, porque cada plan contrata con su propio conjunto de hospitales y médicos, y esos contratos pueden cambiar de un año a otro. No publicamos listas de redes porque se desactualizan. Antes de inscribirse, busque a cada uno de sus médicos y su hospital preferido en el directorio del plan exacto que está considerando &mdash; o pídale a Bret que los revise con usted."
+            ]
+          },
+          {
+            "h2": "Cumplir 65 años o seguir trabajando en Utah County",
+            "parasHtml": [
+              "La inscripción en la Parte A y la Parte B se hace a través del Seguro Social, no a través de un agente de seguros. Puede solicitarla en línea en ssa.gov, por teléfono al 1-800-772-1213 o en una oficina local &mdash; el Seguro Social indica una en Provo. Use el <a href=\"https://www.ssa.gov/locator/\" rel=\"nofollow\">localizador de oficinas del Seguro Social</a> para ver su dirección y horario actuales antes de ir, ya que la mayoría de las visitas ahora requieren cita.",
+              "Utah County tiene una población joven &mdash; las estimaciones de 2025 de la Oficina del Censo cuentan unos 67,000 residentes de 65 años o más entre aproximadamente 760,000 &mdash; y muchas personas aquí siguen trabajando, o están cubiertas por un cónyuge que trabaja, cuando cumplen 65. Si le conviene tomar la Parte B ahora o retrasarla depende sobre todo del tamaño del empleador y de si usted aporta a una HSA. Nuestra guía sobre <a href=\"/blog/medicare-and-employer-coverage-after-65.html\">Medicare y la cobertura del empleador después de los 65</a> lo explica paso a paso, y la <a href=\"/turning-65.html\">guía para cumplir 65 años</a> presenta las fechas. Cifras de población: <a href=\"https://www.census.gov/programs-surveys/popest.html\" rel=\"nofollow\">estimaciones por condado de la Oficina del Censo de EE. UU.</a>, 1 de julio de 2025."
+            ]
+          },
+          {
+            "h2": "Ayuda gratuita e imparcial que no es un agente",
+            "parasHtml": [
+              "Usted tiene opciones además de nosotros, y debe conocerlas. El Programa Estatal de Asistencia sobre Seguros de Salud (SHIP) de Utah County está a cargo de Mountainland Association of Governments Aging &amp; Family Services. Sus consejeros no venden seguros y pueden hablar con usted sobre cualquier plan del mercado. Comuníquese con <a href=\"https://magutah.gov/medicare\" rel=\"nofollow\">la consejería de Medicare de Mountainland</a> al 801-229-3819.",
+              "Si el dinero no alcanza, hay dos programas que vale la pena solicitar. Los <a href=\"/blog/medicare-savings-programs.html\">Programas de Ahorro de Medicare</a> pueden pagar su prima de la Parte B; en Utah los administra el Department of Workforce Services, que recibe <a href=\"https://medicaid.utah.gov/apply-medicaid/\" rel=\"nofollow\">solicitudes en línea</a> o al 1-866-435-7414. La <a href=\"/blog/extra-help-explained.html\">Ayuda Adicional (Extra Help)</a> reduce los costos de medicamentos de la Parte D y se solicita a través del Seguro Social."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿AltaMedicare está ubicada en Utah County?",
+            "a": "Sí. AltaMedicare tiene su sede en Alpine, en el norte de Utah County, y esa es nuestra única ubicación. Bret Swope atiende a los residentes de Utah County por teléfono, por video o en persona con cita."
+          },
+          {
+            "q": "¿Qué compañías ofrecen planes Medicare Advantage en Utah County?",
+            "a": "Según los datos de CMS de julio de 2026, ocho organizaciones ofrecen planes individuales de Medicare Advantage en Utah County: Aetna Medicare, American Health Advantage of Utah, HealthSpring, Humana, Molina Healthcare of Utah & Idaho, Regence BlueCross BlueShield of Utah, Select Health y UnitedHealthcare. La lista puede cambiar cada año del plan, y aparecer en ella no indica qué médicos o medicamentos cubre un plan específico."
+          },
+          {
+            "q": "¿Los planes Medigap y de la Parte D son distintos en Utah County que en Salt Lake County?",
+            "a": "No. Los planes independientes de la Parte D se aprueban para todo el estado, y los beneficios de Medigap están estandarizados por letra de plan, así que ambos son iguales en todos los condados de Utah. Solo la disponibilidad de Medicare Advantage cambia según el condado."
+          },
+          {
+            "q": "¿Dónde puedo obtener consejería gratuita sobre Medicare en Utah County?",
+            "a": "Mountainland Association of Governments Aging & Family Services administra el Programa Estatal de Asistencia sobre Seguros de Salud (SHIP) para Utah County. Sus consejeros no venden seguros. La línea de consejería de Medicare es 801-229-3819."
+          }
+        ]
+      },
+      {
+        "slug": "utah/salt-lake-county",
+        "title": "Seguro de Medicare en Salt Lake County, Utah | AltaMedicare",
+        "description": "Ayuda con Medicare en Salt Lake County: la mayor variedad de Medicare Advantage en Utah, por qué aquí las redes deciden más, Medigap, la Parte D y consejería local gratuita.",
+        "h1": "Seguro de Medicare en Salt Lake County, Utah",
+        "ledeHtml": "Salt Lake County tiene más opciones de Medicare Advantage que cualquier otro lugar de Utah &mdash; por eso lo difícil es compararlas. Aquí le explicamos cómo ordenarlas en Salt Lake City, Sandy, Draper, West Jordan y el resto del valle, con información actualizada para {year}.",
+        "sections": [
+          {
+            "h2": "Más opciones que en cualquier otro lugar de Utah",
+            "parasHtml": [
+              "Los planes Medicare Advantage se aprueban condado por condado, y Salt Lake County los recibe todos. Según los datos de CMS de julio de 2026, nueve organizaciones ofrecen aquí planes individuales de Medicare Advantage: Aetna Medicare, American Health Advantage of Utah, Devoted Health, HealthSpring, Humana, Molina Healthcare of Utah &amp; Idaho, Regence BlueCross BlueShield of Utah, Select Health y UnitedHealthcare. Todas las organizaciones que venden Medicare Advantage en Utah venden en este condado, y cuatro de ellas ofrecen tanto un HMO como un PPO.",
+              "Es una buena noticia con una salvedad. Cada organización puede vender varios planes, cada uno con su propia red, su lista de medicamentos, sus copagos y su máximo de gastos de bolsillo, así que un residente de Salt Lake County tiene mucho más que comparar que alguien en un mercado más pequeño &mdash; y mucho más correo en octubre. Nuestra <a href=\"/utah/salt-lake-county/medicare-advantage.html\">guía de Medicare Advantage en Salt Lake County</a> indica quién ofrece cada tipo de plan. La oferta cambia cada año del plan, así que confirme lo que está disponible en su propio domicilio.",
+              "Hay dos cosas que <em>no</em> cambian al cruzar el límite de un condado: los <a href=\"/utah/part-d.html\">planes independientes de medicamentos de la Parte D</a> que se venden en Utah, y lo que cubre cada plan con letra del <a href=\"/utah/medicare-supplement.html\">Seguro Suplementario de Medicare (Medigap)</a>. Son los mismos en Salt Lake City que en St. George."
+            ]
+          },
+          {
+            "h2": "En Salt Lake County, la red suele ser lo que decide",
+            "parasHtml": [
+              "El valle tiene varios sistemas de salud grandes e independientes entre sí: University of Utah Health (University of Utah Hospital y Huntsman Cancer Institute), Intermountain Health (Intermountain Medical Center en Murray, LDS Hospital, Alta View Hospital en Sandy y Riverton Hospital), MountainStar Healthcare (St. Mark&rsquo;s Hospital y Lone Peak Hospital en Draper) y los hospitales Holy Cross de CommonSpirit en Salt Lake City, West Jordan y West Valley City.",
+              "Un plan Medicare Advantage contrata con algunos de ellos y no con otros, y los contratos pueden cambiar de un año a otro. Por eso el orden práctico aquí es: anote los médicos y el hospital a los que no está dispuesto a renunciar, encuentre los planes que los incluyen a todos, y solo entonces compare primas y beneficios adicionales. Si quiere mantener todas las puertas abiertas, Medicare Original con una póliza Medigap no tiene red &mdash; puede usar cualquier proveedor que acepte Medicare. No publicamos listas de redes porque se desactualizan; consulte el directorio del plan específico, o pídale a Bret que lo revise con usted.",
+              "Los veteranos que usan el George E. Wahlen VA Medical Center tienen algo más que considerar: la atención del VA y Medicare son sistemas separados, y la forma en que los combine influye en si necesita la Parte B y la Parte D. Vale la pena conversarlo antes de su período de inscripción, no después."
+            ]
+          },
+          {
+            "h2": "Cumplir 65 años o seguir trabajando en Salt Lake County",
+            "parasHtml": [
+              "Unos 159,000 residentes de Salt Lake County tienen 65 años o más, según las estimaciones de 2025 de la Oficina del Censo &mdash; más que en cualquier otro condado de Utah. La inscripción en la Parte A y la Parte B se hace a través del Seguro Social: en línea en ssa.gov, por teléfono al 1-800-772-1213 o en una oficina local. El Seguro Social indica oficinas que atienden al condado, entre ellas una en South Jordan; consulte el <a href=\"https://www.ssa.gov/locator/\" rel=\"nofollow\">localizador de oficinas</a> para ver direcciones y horarios actuales, ya que algunas oficinas se han mudado en los últimos años y la mayoría de las visitas requieren cita.",
+              "Si usted o su cónyuge siguen trabajando después de los 65, inscribirse ahora en la Parte B depende sobre todo del tamaño del empleador y de si usted aporta a una HSA. Consulte <a href=\"/blog/medicare-and-employer-coverage-after-65.html\">Medicare y la cobertura del empleador después de los 65</a> y la <a href=\"/turning-65.html\">guía para cumplir 65 años</a>. Cifras de población: <a href=\"https://www.census.gov/programs-surveys/popest.html\" rel=\"nofollow\">estimaciones por condado de la Oficina del Censo de EE. UU.</a>, 1 de julio de 2025."
+            ]
+          },
+          {
+            "h2": "Consejería gratuita e imparcial en Salt Lake County",
+            "parasHtml": [
+              "Salt Lake County Aging &amp; Adult Services es la agencia del Programa Estatal de Asistencia sobre Seguros de Salud (SHIP) para el condado. Sus consejeros no venden seguros, el servicio es gratuito y pueden hablar con usted sobre cualquier plan del mercado. Comuníquese con <a href=\"https://saltlakecounty.gov/aging-adult-services/support/medicare-counseling/\" rel=\"nofollow\">la consejería de Medicare de Salt Lake County</a> al (385) 468-3200.",
+              "Si sus ingresos son limitados, solicite uno de los <a href=\"/blog/medicare-savings-programs.html\">Programas de Ahorro de Medicare</a> a través del Department of Workforce Services de Utah (<a href=\"https://medicaid.utah.gov/apply-medicaid/\" rel=\"nofollow\">en línea</a> o al 1-866-435-7414) y la <a href=\"/blog/extra-help-explained.html\">Ayuda Adicional (Extra Help)</a> para los costos de medicamentos a través del Seguro Social. Si tiene Medicare y Medicaid, consulte nuestra <a href=\"/dual-eligible.html\">guía de elegibilidad doble</a>."
+            ]
+          },
+          {
+            "h2": "Cómo ayuda AltaMedicare a los residentes de Salt Lake County",
+            "parasHtml": [
+              "AltaMedicare tiene su sede en Alpine, justo al sur del límite de Salt Lake County; no tenemos una oficina en Salt Lake County. <a href=\"/about.html\">Bret Swope</a> es un agente de Medicare con licencia en Utah que trabaja con residentes desde Draper y Sandy hasta Salt Lake City, West Valley City y Herriman por teléfono, por video o en persona con cita.",
+              "La primera conversación es sencilla: usted trae sus médicos, sus medicamentos recetados y lo que paga ahora; Bret compara los planes que él representa y que están disponibles en su código postal y le explica las ventajas y desventajas; usted decide, sin presión y sin costo. También revisa su plan cada otoño, porque el plan que le convino este año quizá no le convenga el próximo. <a href=\"/contact.html\">Empiece con una pregunta</a> o consulte la <a href=\"/utah/utah-county.html\">guía del vecino Utah County</a>."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿AltaMedicare tiene una oficina en Salt Lake County?",
+            "a": "No. AltaMedicare tiene su sede en Alpine, en el norte de Utah County, justo al sur del límite de Salt Lake County. Bret Swope trabaja con los residentes de Salt Lake County por teléfono, por video o en persona con cita."
+          },
+          {
+            "q": "¿Cuántas compañías ofrecen Medicare Advantage en Salt Lake County?",
+            "a": "Según los datos de CMS de julio de 2026, nueve organizaciones ofrecen planes individuales de Medicare Advantage en Salt Lake County: Aetna Medicare, American Health Advantage of Utah, Devoted Health, HealthSpring, Humana, Molina Healthcare of Utah & Idaho, Regence BlueCross BlueShield of Utah, Select Health y UnitedHealthcare. Cada una puede vender más de un plan, y la oferta puede cambiar cada año del plan."
+          },
+          {
+            "q": "¿Dónde puedo obtener consejería gratuita sobre Medicare en Salt Lake County?",
+            "a": "Salt Lake County Aging & Adult Services es la agencia del Programa Estatal de Asistencia sobre Seguros de Salud (SHIP) para el condado. La consejería es gratuita y sus consejeros no venden seguros. Llame al (385) 468-3200."
+          },
+          {
+            "q": "¿Un plan Medicare Advantage cubrirá a mi médico de University of Utah Health o de Intermountain?",
+            "a": "Depende del plan específico. Cada plan Medicare Advantage tiene su propia red de proveedores, y las redes pueden cambiar cada año. Antes de inscribirse, busque en el directorio del plan a cada médico y hospital que quiera conservar. Medicare Original con una póliza Medigap no tiene red."
+          }
+        ]
+      }
+    ],
     "s1H2": "Entendiendo Medicare en {placeName}",
     "s1P1Html": "Medicare en sí es un programa federal, por lo que las reglas, las partes y los períodos de inscripción son los mismos en {placeName} que en el resto del país. Lo que cambia a nivel local es más limitado de lo que la mayoría imagina. Los planes <strong>Medicare Advantage</strong> se aprueban condado por condado, así que esas opciones sí dependen de dónde viva usted. Los planes independientes de la <strong>Parte D</strong> se aprueban para un estado entero a la vez, y los beneficios de <strong>Medigap</strong> están estandarizados por ley federal con precios regulados a nivel estatal &mdash; de modo que ninguno de los dos cambia de un condado a otro. Ahí es precisamente donde ayuda un agente local: conectar las reglas nacionales con los planes que usted realmente puede elegir.",
     "s1P2": "La mayoría de las personas en {placeName} arman su cobertura de una de dos maneras:",

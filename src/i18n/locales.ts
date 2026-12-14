@@ -99,6 +99,12 @@ export const strings = {
     'footer.blog': 'Medicare Blog',
     'footer.faq': 'Medicare FAQ',
     'footer.utah': 'Medicare in Utah',
+    // The two primary markets get a sitewide crawlable link; the other county
+    // hubs stay reachable from /utah. Before this, each county hub had inbound
+    // links from exactly two pages (the state hub and its own MA child).
+    'footer.utahCounty': 'Medicare in Utah County',
+    'footer.slCounty': 'Medicare in Salt Lake County',
+    'home.countyLead': 'Local Medicare guides:',
     'footer.tools': 'Medicare Tools',
     'footer.schedule': 'Schedule a Call',
     'footer.hours': 'Mon–Fri: 9am–6pm MT',
@@ -170,6 +176,9 @@ export const strings = {
     'footer.blog': 'Blog de Medicare',
     'footer.faq': 'Preguntas frecuentes de Medicare',
     'footer.utah': 'Medicare en Utah',
+    'footer.utahCounty': 'Medicare en Utah County',
+    'footer.slCounty': 'Medicare en Salt Lake County',
+    'home.countyLead': 'Guías locales de Medicare:',
     'footer.tools': 'Herramientas de Medicare',
     'footer.schedule': 'Agendar una llamada',
     'footer.hours': 'Lun–Vie: 9am–6pm MT',

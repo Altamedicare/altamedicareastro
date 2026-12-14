@@ -8,7 +8,7 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import AiSummary from '../AiSummary.astro';
 import { DEFAULT_LOCALE, getLangFromUrl, getLocaleMeta } from '../../i18n/locales';
-import { getPageContent, hreflangAlternates, interp, localizeHref } from '../../i18n/content';
+import { getPageContent, hreflangAlternates, interp, localizeHref, SITE_ORIGIN } from '../../i18n/content';
 import { PHONE_DISPLAY } from '../../consts';
 
 interface AboutContent {
@@ -76,6 +76,32 @@ const icons = {
   arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
 };
 const valueIcons = [icons.cap, icons.pin, icons.people];
+
+// ── Structured data: the agent entity ───────────────────────────────────────
+// Blog and news articles already cite their author as
+// `${SITE}/about.html#bret-swope` (BlogPost.astro / NewsArticle.astro), but
+// nothing ever DEFINED that node — the About page carried only the sitewide
+// InsuranceAgency. This is the definition those references resolve to. Every
+// property restates something visible on this page (name, role, photo, town);
+// no credential, license number, or profile is asserted that the page does not
+// show. The @id is language-independent on purpose: one person, one identifier.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${SITE_ORIGIN}${canonical}`,
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${SITE_ORIGIN}/about.html#bret-swope`,
+    name: 'Bret Swope',
+    jobTitle: 'Licensed Utah Medicare Agent',
+    url: `${SITE_ORIGIN}/about`,
+    image: `${SITE_ORIGIN}/images/bret-540.webp`,
+    worksFor: { '@id': `${SITE_ORIGIN}/#organization` },
+    knowsAbout: ['Medicare', 'Medicare Advantage', 'Medicare Supplement Insurance', 'Medicare Part D'],
+    address: { '@type': 'PostalAddress', addressLocality: 'Alpine', addressRegion: 'UT', addressCountry: 'US' },
+  },
+};
 const guidanceIcons = [icons.calendar, icons.phone];
 ---
 
@@ -85,6 +111,7 @@ const guidanceIcons = [icons.calendar, icons.phone];
   canonical={canonical}
 >
   <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personLd)} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
     {lang !== DEFAULT_LOCALE && <meta property="og:locale" content={getLocaleMeta(lang).ogLocale} />}
   </Fragment>

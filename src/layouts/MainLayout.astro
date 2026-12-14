@@ -120,7 +120,14 @@ const localBusiness = {
     addressRegion: 'UT',
     addressCountry: 'US',
   },
-  founder: { '@type': 'Person', name: 'Bret Swope' },
+  // Points at the Person node defined on /about (AboutPage.astro) instead of
+  // restating a bare name, so agency, agent and article author are one graph.
+  founder: { '@type': 'Person', '@id': 'https://altamedicare.com/about.html#bret-swope', name: 'Bret Swope' },
+  // The Google Business Profile ("Alta Medicare"). The CID is the one encoded
+  // in GOOGLE_REVIEW_URL (consts.ts) — verified 2026-12-14 to resolve to the
+  // profile whose website field is altamedicare.com. Add other profiles here
+  // only once they exist and are verified; never a guessed URL.
+  sameAs: ['https://www.google.com/maps?cid=4060797415885217341'],
 };
 
 // i18n structured data: inLanguage is NOT a valid property on
@@ -311,6 +318,8 @@ const webPage =
           <li><a href={href('/blog')}>{t('footer.blog', lang)}</a></li>
           <li><a href={href('/faq')}>{t('footer.faq', lang)}</a></li>
           <li><a href={href('/utah')}>{t('footer.utah', lang)}</a></li>
+          <li><a href={href('/utah/utah-county')}>{t('footer.utahCounty', lang)}</a></li>
+          <li><a href={href('/utah/salt-lake-county')}>{t('footer.slCounty', lang)}</a></li>
           <li><a href={href('medicare-news.html')}>{t('nav.news', lang)}</a></li>
           <li><a href={href('medicare-basics.html')}>{t('nav.basics', lang)}</a></li>
           <li><a href={href('/tools')}>{t('footer.tools', lang)}</a></li>

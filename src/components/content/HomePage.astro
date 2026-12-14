@@ -8,7 +8,8 @@
 // prefilled bodies remain component literals (protocol-href boundary —
 // English messages to Bret; documented in I18N-PORT-LOG.md).
 import MainLayout from '../../layouts/MainLayout.astro';
-import { DEFAULT_LOCALE, getLangFromUrl, getLocaleMeta } from '../../i18n/locales';
+import { DEFAULT_LOCALE, getLangFromUrl, getLocaleMeta, t } from '../../i18n/locales';
+import { hubHref, SALT_LAKE_COUNTY, UTAH_COUNTY } from '../../data/places';
 import { getPageContent, hreflangAlternates, interp, localizeHref, SITE_ORIGIN, localePageHref } from '../../i18n/content';
 import { COMPARE_PLANS_URL, GOOGLE_REVIEW_URL, PHONE_DISPLAY } from '../../consts';
 
@@ -485,6 +486,14 @@ const webSite = {
           ))}
         </ul>
         <p class="why-more" set:html={c.why.utahLinkHtml}></p>
+        {/* Crawlable links from the homepage to the two primary-market county
+            hubs. Names come from places.ts; only the lead-in is localized. */}
+        <p class="why-more why-counties" style="margin-top:8px; color:#e2e8f0;">
+          {t('home.countyLead', lang)}{' '}
+          <a href={href(hubHref(UTAH_COUNTY))} style="font-weight:600;">{UTAH_COUNTY.name}</a>
+          {' · '}
+          <a href={href(hubHref(SALT_LAKE_COUNTY))} style="font-weight:600;">{SALT_LAKE_COUNTY.name}</a>
+        </p>
       </div>
 
       <div class="bret-card">

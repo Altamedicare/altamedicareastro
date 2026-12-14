@@ -42,7 +42,25 @@ const canonical = lang === DEFAULT_LOCALE ? canonicalEn : `/${lang}${canonicalEn
 const alternates = hreflangAlternates(slug);
 const SITE = SITE_ORIGIN;
 
-const faqs = c.faqs.map((f) => ({ q: interp(f.q, vars), a: interp(f.a, vars) }));
+// ── Place-specific copy (overview.local, keyed by slug) ─────────────────────
+// The shared templates above are deliberately generic: one set of
+// {placeName} strings renders every hub. On their own that makes the county
+// hubs near-duplicates of each other and of /utah — the same paragraphs with a
+// different name swapped in, which is exactly the pattern Google's doorway
+// policy describes. A place with an entry in `overview.local` gets its own
+// title, description, H1, lede, a block of sections that exist ONLY for that
+// place, and its own FAQs ahead of the shared ones. A place without an entry
+// renders exactly as before. Same slug-keyed pattern as advantage.cmaAngles.
+interface LocalSection { h2: string; parasHtml: string[] }
+interface LocalCopy {
+  slug: string; title: string; description: string; h1: string; ledeHtml: string;
+  sections: LocalSection[]; faqs: { q: string; a: string }[];
+}
+const local = ((c.local as LocalCopy[] | undefined) ?? []).find((l) => l.slug === place.slug);
+const pageTitle = interp(local?.title ?? c.title, vars);
+const pageDescription = interp(local?.description ?? c.description, vars);
+
+const faqs = [...(local?.faqs ?? []), ...c.faqs].map((f) => ({ q: interp(f.q, vars), a: interp(f.a, vars) }));
 const faqLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -57,17 +75,37 @@ const breadcrumbLd = {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: crumbs.map((cr, i) => ({ '@type': 'ListItem', position: i + 1, name: cr.name, item: `${SITE}${cr.href}` })),
 };
+// County hubs describe a service delivered TO that county by the one real
+// business entity. This is a Service node pointing at the sitewide
+// InsuranceAgency by @id — never a second LocalBusiness, because there is no
+// office in each county and the markup must not imply one.
+const serviceLd =
+  place.kind === 'county'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: pageTitle.split(' | ')[0],
+        serviceType: 'Medicare insurance guidance and enrollment assistance',
+        url: `${SITE}${canonical}`,
+        provider: { '@id': `${SITE}/#organization` },
+        areaServed: {
+          '@type': 'AdministrativeArea',
+          name: place.stateName ? `${n}, ${place.stateName}` : n,
+        },
+      }
+    : null;
 ---
 
 <MainLayout
-  title={interp(c.title, vars)}
-  description={interp(c.description, vars)}
+  title={pageTitle}
+  description={pageDescription}
   canonical={canonical}
   pageType="Guide"
 >
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />
+    {serviceLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(serviceLd)} />}
     {alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
     {lang !== DEFAULT_LOCALE && <meta property="og:locale" content={getLocaleMeta(lang).ogLocale} />}
   </Fragment>
@@ -75,13 +113,26 @@ const breadcrumbLd = {
   <section class="page-header">
     <div class="container">
       <LocationBreadcrumb crumbs={crumbs} />
-      <h1>{interp(c.h1, vars)}</h1>
+      <h1>{interp(local?.h1 ?? c.h1, vars)}</h1>
       <AiSummary placeName={n} />
-      <p class="lede" set:html={interp(c.ledeHtml, vars)}></p>
+      <p class="lede" set:html={interp(local?.ledeHtml ?? c.ledeHtml, vars)}></p>
     </div>
   </section>
 
-  <section class="section-white">
+  {local && (
+    <section class="section-white">
+      <div class="container content-narrow">
+        {local.sections.map((sec) => (
+          <>
+            <h2>{interp(sec.h2, vars)}</h2>
+            {sec.parasHtml.map((p) => <p set:html={interp(p, vars)} />)}
+          </>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class={local ? 'section-tinted' : 'section-white'}>
     <div class="container content-narrow">
       <h2>{interp(c.s1H2 as string, vars)}</h2>
       <p set:html={interp(c.s1P1Html as string, vars)}></p>
@@ -93,7 +144,7 @@ const breadcrumbLd = {
     </div>
   </section>
 
-  <section class="section-tinted">
+  <section class={local ? 'section-white' : 'section-tinted'}>
     <div class="container content-narrow">
       <h2>{interp(c.maH2 as string, vars)}</h2>
       <p set:html={interp(c.maPHtml as string, vars)}></p>
@@ -109,7 +160,7 @@ const breadcrumbLd = {
     </div>
   </section>
 
-  <section class="section-white">
+  <section class={local ? 'section-tinted' : 'section-white'}>
     <div class="container content-narrow">
       <h2>{interp(c.t65H2 as string, vars)}</h2>
       <p set:html={interp(c.t65P1Html as string, vars)}></p>

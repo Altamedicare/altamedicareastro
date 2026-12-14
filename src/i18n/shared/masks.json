@@ -167,7 +167,9 @@
       "toolsSub",
       "faqHeading",
       "q",
-      "a"
+      "a",
+      "h2",
+      "parasHtml"
     ],
     "verbatim": [
       "slug",

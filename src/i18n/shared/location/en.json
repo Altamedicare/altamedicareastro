@@ -40,6 +40,134 @@
     "description": "A plain-English guide to Medicare in {placeName}: how Medicare Advantage, Medicare Supplement, and Part D work, when to enroll, and free local help from a licensed Utah agent.",
     "h1": "Medicare in {placeName}",
     "ledeHtml": "Everything you need to understand your Medicare options in {placeName} &mdash; explained in plain English by a licensed local agent, and updated for {year}.",
+    "local": [
+      {
+        "slug": "utah/utah-county",
+        "title": "Medicare Insurance in Utah County, Utah | AltaMedicare",
+        "description": "Medicare help for Utah County from a licensed agent based in Alpine: which Medicare Advantage companies sell here, Medigap, Part D, and enrolling at 65.",
+        "h1": "Medicare Insurance in Utah County, Utah",
+        "ledeHtml": "Local Medicare guidance for Provo, Orem, Lehi, American Fork, Spanish Fork, and the rest of Utah County &mdash; from a licensed agent who lives and works here, updated for {year}.",
+        "sections": [
+          {
+            "h2": "A Medicare agent based in Utah County",
+            "parasHtml": [
+              "AltaMedicare is an independent Medicare agency in Alpine, at the north end of Utah County. <a href=\"/about.html\">Bret Swope</a>, the licensed agent who founded it, works with people across the county &mdash; Lehi, Saratoga Springs, Eagle Mountain, American Fork, Highland, Pleasant Grove, Lindon, Vineyard, Orem, Provo, Springville, Mapleton, Spanish Fork, and Payson &mdash; by phone, by video, or in person, whichever you prefer.",
+              "Alpine is our only location; we do not keep an office in each city. What you get instead is one local person who answers his own phone, explains your options in plain English, and helps you enroll if you decide to. There is no fee for that help: agents are paid by the insurance companies, and your premium is the same whether you enroll with an agent or on your own. <a href=\"/contact.html\">Ask a question or set up a time to talk</a>. Live closer to the valley? See the <a href=\"/utah/salt-lake-county.html\">Salt Lake County guide</a>."
+            ]
+          },
+          {
+            "h2": "What actually changes when you live in Utah County",
+            "parasHtml": [
+              "Medicare is a federal program, so eligibility, enrollment windows, and what Parts A and B cover are identical in Provo and in Portland. Two things are also the same everywhere in Utah: the standalone <a href=\"/utah/part-d.html\">Part D drug plans</a> you can choose from, and what each lettered <a href=\"/utah/medicare-supplement.html\">Medicare Supplement (Medigap)</a> plan covers.",
+              "The part that is truly local is <strong>Medicare Advantage</strong>, because those plans are approved county by county. In CMS&rsquo;s July 2026 data, eight organizations offer individual Medicare Advantage plans in Utah County: Aetna Medicare, American Health Advantage of Utah, HealthSpring, Humana, Molina Healthcare of Utah &amp; Idaho, Regence BlueCross BlueShield of Utah, Select Health, and UnitedHealthcare. That is one fewer than in Salt Lake County next door &mdash; Devoted Health is not offered here, and HealthSpring sells only a PPO in Utah County. Our <a href=\"/utah/utah-county/medicare-advantage.html\">Utah County Medicare Advantage guide</a> shows which of them offer an HMO, a PPO, or both. The list changes every plan year, so treat it as a starting point and confirm what is available at your own address."
+            ]
+          },
+          {
+            "h2": "Your doctors and hospitals come before the premium",
+            "parasHtml": [
+              "Most hospital care in Utah County runs through a handful of systems: Intermountain Health (Utah Valley Hospital in Provo, American Fork Hospital, Orem Community Hospital, and Spanish Fork Hospital), MountainStar Healthcare (Timpanogos Regional Hospital in Orem and Mountain View Hospital in Payson), and CommonSpirit&rsquo;s Holy Cross Hospital &ndash; Mountain Point in Lehi. Many residents also see physicians at Revere Health, the physician-owned clinic group headquartered in Provo.",
+              "Why that matters: with Original Medicare and a Medigap policy you can use any provider that accepts Medicare, so the question never comes up. With a Medicare Advantage plan it is the first question, because each plan contracts with its own set of hospitals and doctors, and those contracts can change from one year to the next. We do not publish network lists, because they go stale. Before you enroll, look up each of your doctors and your preferred hospital in the directory of the exact plan you are considering &mdash; or have Bret check them with you."
+            ]
+          },
+          {
+            "h2": "Turning 65 or still working in Utah County",
+            "parasHtml": [
+              "Enrolling in Parts A and B goes through Social Security, not through an insurance agent. You can apply online at ssa.gov, by phone at 1-800-772-1213, or through a local field office &mdash; Social Security lists one in Provo. Use the <a href=\"https://www.ssa.gov/locator/\" rel=\"nofollow\">Social Security office locator</a> for its current address and hours before you drive over, since most visits now need an appointment.",
+              "Utah County skews young &mdash; the Census Bureau&rsquo;s 2025 estimates count about 67,000 residents age 65 or older out of roughly 760,000 &mdash; and many people here are still working, or covered by a working spouse, when they turn 65. Whether you should take Part B now or delay it depends mostly on the size of the employer and on whether you are contributing to an HSA. Our guide to <a href=\"/blog/medicare-and-employer-coverage-after-65.html\">Medicare and employer coverage after 65</a> walks through it, and the <a href=\"/turning-65.html\">turning 65 roadmap</a> lays out the dates. Population figures: <a href=\"https://www.census.gov/programs-surveys/popest.html\" rel=\"nofollow\">U.S. Census Bureau county estimates</a>, July 1, 2025."
+            ]
+          },
+          {
+            "h2": "Free, unbiased help that is not an agent",
+            "parasHtml": [
+              "You have options besides us, and you should know about them. Utah County&rsquo;s State Health Insurance Assistance Program (SHIP) is run by Mountainland Association of Governments Aging &amp; Family Services. Its counselors do not sell insurance and can talk through any plan on the market. Reach <a href=\"https://magutah.gov/medicare\" rel=\"nofollow\">Mountainland&rsquo;s Medicare counseling</a> at 801-229-3819.",
+              "If money is tight, two programs are worth an application. <a href=\"/blog/medicare-savings-programs.html\">Medicare Savings Programs</a> can pay your Part B premium; in Utah they are handled by the Department of Workforce Services, which takes <a href=\"https://medicaid.utah.gov/apply-medicaid/\" rel=\"nofollow\">applications online</a> or at 1-866-435-7414. <a href=\"/blog/extra-help-explained.html\">Extra Help</a> lowers Part D drug costs and is applied for through Social Security."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Is AltaMedicare located in Utah County?",
+            "a": "Yes. AltaMedicare is based in Alpine, in northern Utah County, and that is our only location. Bret Swope meets with Utah County residents by phone, by video, or in person by appointment."
+          },
+          {
+            "q": "Which companies offer Medicare Advantage plans in Utah County?",
+            "a": "In the July 2026 CMS data, eight organizations offer individual Medicare Advantage plans in Utah County: Aetna Medicare, American Health Advantage of Utah, HealthSpring, Humana, Molina Healthcare of Utah & Idaho, Regence BlueCross BlueShield of Utah, Select Health, and UnitedHealthcare. The list can change each plan year, and being listed does not tell you which doctors or drugs a specific plan covers."
+          },
+          {
+            "q": "Are Medigap and Part D plans different in Utah County than in Salt Lake County?",
+            "a": "No. Standalone Part D plans are approved for the whole state, and Medigap benefits are standardized by plan letter, so both are the same in every Utah county. Only Medicare Advantage availability changes by county."
+          },
+          {
+            "q": "Where can I get free Medicare counseling in Utah County?",
+            "a": "Mountainland Association of Governments Aging & Family Services runs the State Health Insurance Assistance Program (SHIP) for Utah County. Its counselors do not sell insurance. The Medicare counseling line is 801-229-3819."
+          }
+        ]
+      },
+      {
+        "slug": "utah/salt-lake-county",
+        "title": "Medicare Insurance in Salt Lake County, Utah | AltaMedicare",
+        "description": "Medicare help for Salt Lake County: the widest Medicare Advantage choice in Utah, why networks decide more here, Medigap, Part D, and free local counseling.",
+        "h1": "Medicare Insurance in Salt Lake County, Utah",
+        "ledeHtml": "Salt Lake County has more Medicare Advantage choices than anywhere else in Utah &mdash; which makes comparing them the hard part. Here is how to sort through it in Salt Lake City, Sandy, Draper, West Jordan, and the rest of the valley, updated for {year}.",
+        "sections": [
+          {
+            "h2": "More choice than anywhere else in Utah",
+            "parasHtml": [
+              "Medicare Advantage plans are approved one county at a time, and Salt Lake County gets all of them. In CMS&rsquo;s July 2026 data, nine organizations offer individual Medicare Advantage plans here: Aetna Medicare, American Health Advantage of Utah, Devoted Health, HealthSpring, Humana, Molina Healthcare of Utah &amp; Idaho, Regence BlueCross BlueShield of Utah, Select Health, and UnitedHealthcare. Every organization that sells Medicare Advantage in Utah sells in this county, and four of them offer both an HMO and a PPO.",
+              "That is good news with a catch. Each organization can sell several plans, each with its own network, drug list, copays, and out-of-pocket maximum, so a Salt Lake County resident has far more to compare than someone in a smaller market &mdash; and far more mail in October. Our <a href=\"/utah/salt-lake-county/medicare-advantage.html\">Salt Lake County Medicare Advantage guide</a> lists who offers which plan type. The lineup changes each plan year, so confirm what is available at your own address.",
+              "Two things do <em>not</em> change when you cross a county line: the standalone <a href=\"/utah/part-d.html\">Part D drug plans</a> sold in Utah, and what each lettered <a href=\"/utah/medicare-supplement.html\">Medicare Supplement (Medigap)</a> plan covers. Those are the same in Salt Lake City as in St. George."
+            ]
+          },
+          {
+            "h2": "In Salt Lake County, the network usually decides it",
+            "parasHtml": [
+              "The valley has several large, separate health systems: University of Utah Health (University of Utah Hospital and Huntsman Cancer Institute), Intermountain Health (Intermountain Medical Center in Murray, LDS Hospital, Alta View Hospital in Sandy, and Riverton Hospital), MountainStar Healthcare (St. Mark&rsquo;s Hospital and Lone Peak Hospital in Draper), and CommonSpirit&rsquo;s Holy Cross hospitals in Salt Lake City, West Jordan, and West Valley City.",
+              "A Medicare Advantage plan contracts with some of those and not others, and the contracts can change from year to year. So the practical order of operations here is: list the doctors and the hospital you are not willing to give up, find the plans that include all of them, and only then compare premiums and extras. If you want to keep every door open, Original Medicare with a Medigap policy has no network at all &mdash; you can use any provider that accepts Medicare. We do not publish network lists because they go out of date; check the directory of the specific plan, or have Bret check it with you.",
+              "Veterans who use the George E. Wahlen VA Medical Center have one more thing to weigh: VA care and Medicare are separate systems, and how you combine them affects whether you need Part B and Part D. That is worth a conversation before your enrollment window, not after."
+            ]
+          },
+          {
+            "h2": "Turning 65 or still working in Salt Lake County",
+            "parasHtml": [
+              "About 159,000 Salt Lake County residents are 65 or older, according to the Census Bureau&rsquo;s 2025 estimates &mdash; more than in any other Utah county. Signing up for Parts A and B goes through Social Security: online at ssa.gov, by phone at 1-800-772-1213, or at a field office. Social Security lists offices serving the county, including one in South Jordan; check the <a href=\"https://www.ssa.gov/locator/\" rel=\"nofollow\">office locator</a> for current addresses and hours, since locations have moved in recent years and most visits need an appointment.",
+              "If you or your spouse are still working past 65, whether to enroll in Part B now depends mainly on the size of the employer and on whether you contribute to an HSA. See <a href=\"/blog/medicare-and-employer-coverage-after-65.html\">Medicare and employer coverage after 65</a> and the <a href=\"/turning-65.html\">turning 65 roadmap</a>. Population figures: <a href=\"https://www.census.gov/programs-surveys/popest.html\" rel=\"nofollow\">U.S. Census Bureau county estimates</a>, July 1, 2025."
+            ]
+          },
+          {
+            "h2": "Free, unbiased counseling in Salt Lake County",
+            "parasHtml": [
+              "Salt Lake County Aging &amp; Adult Services is the State Health Insurance Assistance Program (SHIP) agency for the county. Its counselors do not sell insurance, the service is free, and they can discuss any plan on the market. Reach <a href=\"https://saltlakecounty.gov/aging-adult-services/support/medicare-counseling/\" rel=\"nofollow\">Salt Lake County Medicare counseling</a> at (385) 468-3200.",
+              "If your income is limited, apply for a <a href=\"/blog/medicare-savings-programs.html\">Medicare Savings Program</a> through the Utah Department of Workforce Services (<a href=\"https://medicaid.utah.gov/apply-medicaid/\" rel=\"nofollow\">online</a> or 1-866-435-7414) and for <a href=\"/blog/extra-help-explained.html\">Extra Help</a> with drug costs through Social Security. If you have both Medicare and Medicaid, see our <a href=\"/dual-eligible.html\">dual-eligible guide</a>."
+            ]
+          },
+          {
+            "h2": "How AltaMedicare helps Salt Lake County residents",
+            "parasHtml": [
+              "AltaMedicare is based in Alpine, just south of the Salt Lake County line; we do not have an office in Salt Lake County. <a href=\"/about.html\">Bret Swope</a> is a licensed Utah Medicare agent who works with residents from Draper and Sandy to Salt Lake City, West Valley City, and Herriman by phone, by video, or in person by appointment.",
+              "A first conversation is simple: you bring your doctors, your prescriptions, and what you are paying now; Bret compares the plans he represents that are available at your ZIP code and explains the trade-offs; you decide, with no pressure and no fee. He also reviews your plan each fall, because the plan that fit this year may not fit next year. <a href=\"/contact.html\">Start with a question</a> or see the neighboring <a href=\"/utah/utah-county.html\">Utah County guide</a>."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does AltaMedicare have an office in Salt Lake County?",
+            "a": "No. AltaMedicare is based in Alpine, in northern Utah County, just south of the Salt Lake County line. Bret Swope works with Salt Lake County residents by phone, by video, or in person by appointment."
+          },
+          {
+            "q": "How many companies offer Medicare Advantage in Salt Lake County?",
+            "a": "In the July 2026 CMS data, nine organizations offer individual Medicare Advantage plans in Salt Lake County: Aetna Medicare, American Health Advantage of Utah, Devoted Health, HealthSpring, Humana, Molina Healthcare of Utah & Idaho, Regence BlueCross BlueShield of Utah, Select Health, and UnitedHealthcare. Each can sell more than one plan, and the lineup can change every plan year."
+          },
+          {
+            "q": "Where can I get free Medicare counseling in Salt Lake County?",
+            "a": "Salt Lake County Aging & Adult Services is the State Health Insurance Assistance Program (SHIP) agency for the county. Counseling is free and its counselors do not sell insurance. Call (385) 468-3200."
+          },
+          {
+            "q": "Will a Medicare Advantage plan cover my doctor at University of Utah Health or Intermountain?",
+            "a": "It depends on the specific plan. Each Medicare Advantage plan has its own provider network, and networks can change each year. Check the plan directory for every doctor and hospital you want to keep before you enroll. Original Medicare with a Medigap policy has no network."
+          }
+        ]
+      }
+    ],
     "s1H2": "Understanding Medicare in {placeName}",
     "s1P1Html": "Medicare itself is a federal program, so the rules, parts, and enrollment windows are the same in {placeName} as they are across the country. What changes locally is narrower than most people expect. <strong>Medicare Advantage</strong> plans are approved county by county, so those choices really do depend on where you live. Standalone <strong>Part D</strong> drug plans are approved for an entire state at a time, and <strong>Medigap</strong> benefits are standardized by federal law with pricing regulated at the state level &mdash; so neither one changes from one county to the next. That is exactly where a local agent helps: matching the national rules to the plans you can actually choose from.",
     "s1P2": "Most people in {placeName} build their coverage one of two ways:",

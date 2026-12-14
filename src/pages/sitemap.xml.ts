@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { FAQ_CATEGORIES } from '../data/faqs';
-import { NEWS_CATEGORIES } from '../consts';
 import { PLACES, hubHref, pageHref } from '../data/places';
 import { FEATURED_DRUGS } from '../data/drugAssistance';
 import { MEDICATION_ASSISTANCE } from '../data/medicationAssistance';
@@ -120,9 +119,11 @@ export const GET: APIRoute = async () => {
       priority: 0.7,
       lastmod: p.data.date.toISOString().slice(0, 10),
     }));
-  const newsCategoryUrls = Object.keys(NEWS_CATEGORIES)
-    .filter((key) => news.some((p) => p.data.category === key))
-    .map((key) => ({ loc: `/medicare-news/category/${key}.html`, priority: 0.5 }));
+  // News CATEGORY pages are deliberately not listed: the route emits
+  // <meta name="robots" content="noindex, follow"> (see
+  // medicare-news/category/[category].astro), and a sitemap must only advertise
+  // URLs we want indexed. Listing them sent Google four "Submitted URL marked
+  // noindex" conflicts. They stay reachable through crawlable links.
 
   const rows = [
     ...staticUrls.map((u) => `  <url><loc>${url(u.loc)}</loc>${alternatesXml(u.loc)}<priority>${u.priority.toFixed(1)}</priority></url>`),
@@ -131,7 +132,6 @@ export const GET: APIRoute = async () => {
     ...locationUrls.flatMap((u) => localizedRows(u.loc, u.priority)),
     ...blogUrls.map((u) => `  <url><loc>${url(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority.toFixed(1)}</priority></url>`),
     ...newsUrls.map((u) => `  <url><loc>${url(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority.toFixed(1)}</priority></url>`),
-    ...newsCategoryUrls.map((u) => `  <url><loc>${url(u.loc)}</loc><priority>${u.priority.toFixed(1)}</priority></url>`),
   ].join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
