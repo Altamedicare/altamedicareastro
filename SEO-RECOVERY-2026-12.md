@@ -262,3 +262,61 @@ indexing outcomes are promised.
 | Internal link check on the build | Pass: no broken links |
 | Visual check of `/utah/utah-county` in a local preview | Pass: layout intact |
 | Google Rich Results Test, PageSpeed field data, Search Console checks | **Not run** (need deployment, quota, or account access) |
+
+---
+
+## Addendum (2026-12-14, later the same day): multi-state and AI-engine findings
+
+The first batch above was committed and deployed (`7bfe9dd`). This addendum covers the
+second batch, in the working tree only.
+
+**Licensed states (owner-confirmed):** Utah, Wyoming, Colorado, Idaho, Nevada, Arizona.
+
+**AI crawler access (Measured, live site, one request per user agent):**
+
+| Crawler | Result |
+|---|---|
+| OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Bingbot | 200 |
+| **PerplexityBot** | **403 at Cloudflare** |
+| GPTBot, ClaudeBot (training) | 403 at Cloudflare |
+
+Perplexity cannot read the site. Fix is in Bret's Cloudflare dashboard (AI Crawl Control /
+Block AI bots): allow PerplexityBot. Blocking the two training crawlers is optional.
+Bing indexing could not be verified; add the site to Bing Webmaster Tools.
+
+**New pages:** `/arizona`, `/colorado`, `/idaho`, `/nevada`, `/wyoming` (+ `/es/…`). One
+page per state, no sub-pages, because the Utah sub-page templates carry Utah-only facts.
+Each page states that AltaMedicare is in Alpine, Utah, has no office in that state, and
+works by phone and video. State-specific content and sources:
+
+| State | Medigap birthday rule | Under-65 Medigap right | Other |
+|---|---|---|---|
+| Arizona | None (NAIC, May 2026) | Not required | Attained-age rate filings barred (R20-6-1101); 148 MA plans for 2027 (CMS) |
+| Colorado | None (NAIC) | Required (3 CCR 702-4, Reg. 4-3-1) | 104 MA plans; some counties without a general MA drug plan (KFF) |
+| Idaho | Yes, 63 days from birthday, since 2022-03-01 (IDAPA 18.04.10) | Required | Community rating for policies issued after 2022-02-28; Part D region shared with Utah |
+| Nevada | Yes, from 1st of birthday month, 60+ days, since 2022-01-01 (NRS 687B.352) | Required since 2025-10-01 (NRS 687B.351) | 99.08% MA access (CMS) |
+| Wyoming | Yes, 63 days from birthday, since 2025-06-01 (Ch. 35) | Not required | 8 MA plans for 2027, down from 14 (CMS) |
+
+Plus each state's SHIP name and phone and its Medicaid application portal. Not used because
+they could not be confirmed on a primary page: Nevada's Medicaid toll-free number, the
+Colorado SHIP's parent agency, Colorado's Medigap rating rules.
+
+**Other changes:** `Place.kind` gains `'hub'`; business schema `areaServed` lists all six
+states (layout + 11 tool pages); homepage and every state hub link to the state pages;
+`llms.txt` names the licensed states; sitemap now 224 URLs.
+
+**Checks:** `translate --check` pass; `npm run build` pass (230 pages); JSON-LD parse pass on
+241 files; no broken internal links; all sitemap URLs self-canonical and indexable.
+State pages share 46–51% of 8-word phrases with each other (the federal explainer blocks
+and the "how we work" paragraph are common); the Medigap, Medicare Advantage and counseling
+sections are unique per state.
+
+**Bret must confirm before publishing:** that he holds an active license AND carrier
+appointments in each of the five states, that phone-and-video is how he serves them, and
+that the plan-count and rule statements pass his carriers' compliance review. Spanish for
+these pages is hand-written and needs a native-speaker read.
+
+**What these pages will not do:** put AltaMedicare in the map pack outside Utah (that is
+distance-based) or rank for bare "help with Medicare" against medicare.gov and national
+brokers. They give Google and AI engines a factual, state-specific page to cite for
+state-rule questions such as "Idaho Medigap birthday rule".

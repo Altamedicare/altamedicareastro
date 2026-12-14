@@ -4,7 +4,7 @@
 import type { Place } from '../../data/places';
 import { getLocationCopy } from '../../data/places';
 import { COMPARE_PLANS_URL, CONTACT_URL, PHONE_TEL, PHONE_DISPLAY } from '../../consts';
-import { getLangFromUrl } from '../../i18n/locales';
+import { getLangFromUrl, t } from '../../i18n/locales';
 import { interp, localizeHref } from '../../i18n/content';
 
 interface Props {
@@ -14,12 +14,16 @@ const { place } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const shell = getLocationCopy(lang).shell;
 const vars = { placeName: place.name, phone: PHONE_DISPLAY };
+// Outside Utah Bret is licensed but not local, so the CTA must not say "local".
+const isHub = place.kind === 'hub';
+const ctaH2 = isHub ? t('location.ctaRemoteH2', lang, vars) : interp(shell.ctaH2, vars);
+const ctaText = isHub ? t('location.ctaRemoteText', lang, vars) : shell.ctaTextHtml;
 ---
 
 <section class="final-cta">
   <div class="container">
-    <h2>{interp(shell.ctaH2, vars)}</h2>
-    <p set:html={shell.ctaTextHtml}></p>
+    <h2>{ctaH2}</h2>
+    <p set:html={ctaText}></p>
     <div class="cta-buttons">
       <a href={localizeHref(CONTACT_URL, lang)} class="btn btn-primary btn-lg">{shell.ctaTalk}</a>
       <a href={COMPARE_PLANS_URL} class="btn btn-outline btn-lg" target="_blank" rel="noopener">{shell.ctaCompare}</a>

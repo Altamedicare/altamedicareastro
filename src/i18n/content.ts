@@ -74,7 +74,11 @@ const VIRTUAL_PAGE_SOURCES: {
   {
     module: 'location',
     contentKey: 'location-advantage',
-    slugs: (en) => ((en as { places: { slug: string }[] }).places ?? []).map((p) => `${p.slug}/medicare-advantage`),
+    // 'hub' places are single-page states (see Place.kind in data/places.ts).
+    slugs: (en) =>
+      ((en as { places: { slug: string; kind?: string }[] }).places ?? [])
+        .filter((p) => p.kind !== 'hub')
+        .map((p) => `${p.slug}/medicare-advantage`),
   },
   // Phase 5: Medigap and standalone Part D are STATE-scoped, so these two
   // generate for `kind: "state"` places only. Standalone Part D is approved for

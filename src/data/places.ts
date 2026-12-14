@@ -7,7 +7,13 @@ export interface Place {
   name: string;
   /** Path under root (no leading slash, no .html). Hub = /<slug>.html, sub-pages = /<slug>/<type>.html. */
   slug: string;
-  kind: 'state' | 'county';
+  /** 'hub' = a state we are licensed in that gets ONE page (its hub) and no
+   *  Medicare Advantage / Medigap / Part D sub-pages. Those sub-page templates
+   *  carry Utah-specific facts (Utah Insurance Department rating rules, Utah's
+   *  Part D contracts, Utah county data), so reusing them for another state
+   *  would publish wrong information. Every `kind === 'state'` check in the
+   *  codebase therefore still means "Utah-style full cluster". */
+  kind: 'state' | 'county' | 'hub';
   /** For counties: the state they sit in (drives the breadcrumb up-link). */
   stateName?: string;
 }
@@ -21,6 +27,15 @@ export const DAVIS_COUNTY: Place       = { name: 'Davis County',      slug: 'uta
 export const WEBER_COUNTY: Place       = { name: 'Weber County',      slug: 'utah/weber-county',     kind: 'county', stateName: 'Utah' };
 export const WASHINGTON_COUNTY: Place  = { name: 'Washington County', slug: 'utah/washington-county', kind: 'county', stateName: 'Utah' };
 
+// Other states Bret is licensed in (confirmed by the owner 2026-12-14). Hub
+// page only — see the 'hub' kind above. Alphabetical.
+export const ARIZONA: Place  = { name: 'Arizona',  slug: 'arizona',  kind: 'hub' };
+export const COLORADO: Place = { name: 'Colorado', slug: 'colorado', kind: 'hub' };
+export const IDAHO: Place    = { name: 'Idaho',    slug: 'idaho',    kind: 'hub' };
+export const NEVADA: Place   = { name: 'Nevada',   slug: 'nevada',   kind: 'hub' };
+export const WYOMING: Place  = { name: 'Wyoming',  slug: 'wyoming',  kind: 'hub' };
+export const OTHER_STATES: Place[] = [ARIZONA, COLORADO, IDAHO, NEVADA, WYOMING];
+
 /** Every published location. Add a Place here (plus its four route files) and it
  *  automatically appears in the sitemap. */
 export const PLACES: Place[] = [
@@ -30,6 +45,7 @@ export const PLACES: Place[] = [
   DAVIS_COUNTY,
   WEBER_COUNTY,
   WASHINGTON_COUNTY,
+  ...OTHER_STATES,
 ];
 
 /** Hub URL for a place, e.g. "/utah.html" or "/utah/davis-county.html". */

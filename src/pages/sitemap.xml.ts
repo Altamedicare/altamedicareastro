@@ -50,7 +50,8 @@ const localizedRows = (loc: string, priority: number): string[] => {
 // public/_redirects, so they must not be advertised here.
 const locationUrls = PLACES.flatMap((p) => [
   { loc: hubHref(p), priority: 0.7 },
-  { loc: pageHref(p, 'medicare-advantage'), priority: 0.7 },
+  // 'hub' places are single-page states: no sub-pages exist to advertise.
+  ...(p.kind === 'hub' ? [] : [{ loc: pageHref(p, 'medicare-advantage'), priority: 0.7 }]),
   ...(p.kind === 'state'
     ? [
         { loc: pageHref(p, 'medicare-supplement'), priority: 0.7 },

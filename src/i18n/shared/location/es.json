@@ -25,6 +25,26 @@
     {
       "slug": "utah/washington-county",
       "kind": "county"
+    },
+    {
+      "slug": "arizona",
+      "kind": "hub"
+    },
+    {
+      "slug": "colorado",
+      "kind": "hub"
+    },
+    {
+      "slug": "idaho",
+      "kind": "hub"
+    },
+    {
+      "slug": "nevada",
+      "kind": "hub"
+    },
+    {
+      "slug": "wyoming",
+      "kind": "hub"
     }
   ],
   "shell": {
@@ -165,6 +185,271 @@
           {
             "q": "¿Un plan Medicare Advantage cubrirá a mi médico de University of Utah Health o de Intermountain?",
             "a": "Depende del plan específico. Cada plan Medicare Advantage tiene su propia red de proveedores, y las redes pueden cambiar cada año. Antes de inscribirse, busque en el directorio del plan a cada médico y hospital que quiera conservar. Medicare Original con una póliza Medigap no tiene red."
+          }
+        ]
+      },
+      {
+        "slug": "arizona",
+        "title": "Ayuda con Medicare en Arizona | AltaMedicare",
+        "description": "Ayuda con Medicare para residentes de Arizona por teléfono o video: las reglas de Medigap en Arizona, Medicare Advantage para 2027, la Parte D y consejería estatal gratuita.",
+        "h1": "Ayuda con Medicare en Arizona",
+        "ledeHtml": "Lo que cambia en Medicare cuando usted vive en Arizona &mdash; las reglas de Medigap propias del estado, cómo se ve Medicare Advantage para 2027 y dónde obtener ayuda gratuita &mdash; de un agente con licencia que trabaja con los residentes de Arizona por teléfono y por video.",
+        "sections": [
+          {
+            "h2": "Medigap en Arizona: no hay regla de cumpleaños, así que el momento importa",
+            "parasHtml": [
+              "Los beneficios de Medigap son los mismos en todos los estados, pero las reglas para comprar y cambiar de póliza las fija cada estado. Arizona es uno de los más estrictos para el consumidor. Según el resumen de mayo de 2026 de la National Association of Insurance Commissioners (NAIC), Arizona <strong>no tiene &ldquo;regla de cumpleaños&rdquo;</strong> &mdash; no hay un período anual para cambiar de póliza Medigap sin preguntas de salud &mdash; y la ley estatal <strong>no obliga a las aseguradoras a vender Medigap a personas menores de 65 años</strong> que tienen Medicare por una discapacidad.",
+              "En la práctica, eso convierte su Período de Inscripción Abierta de Medigap de seis meses, que comienza cuando usted tiene 65 años o más y está inscrito en la Parte B, en el único momento en que puede comprar cualquier póliza que se venda en Arizona sin importar su salud. Cuando termina, cambiar de póliza normalmente implica responder preguntas médicas. Hay una regla que sí le favorece: el reglamento de seguros de Arizona (Ariz. Admin. Code R20-6-1101) no permite que las aseguradoras presenten tarifas de Medigap basadas en la calificación por edad cumplida, el método en que el precio sube a medida que usted envejece. Las primas aún pueden subir por otras razones, como los costos médicos."
+            ]
+          },
+          {
+            "h2": "Medicare Advantage y la Parte D en Arizona para 2027",
+            "parasHtml": [
+              "Arizona tiene uno de los mercados de Medicare Advantage más grandes del Oeste. La hoja informativa estatal de CMS para 2027 cuenta 148 planes Medicare Advantage en Arizona, frente a 133 en 2026, e informa que todas las personas con Medicare en el estado tienen acceso a por lo menos uno. Esa cifra estatal no es la suya: los planes se aprueban por área de servicio, así que lo que puede elegir en el condado de Maricopa o de Pima es distinto de lo que se ofrece en un condado rural. Los planes independientes de medicamentos de la Parte D funcionan al revés &mdash; Arizona es su propia región de la Parte D, así que la misma lista se vende en todo el estado."
+            ]
+          },
+          {
+            "h2": "Consejería gratuita y ayuda con los costos en Arizona",
+            "parasHtml": [
+              "Usted debe conocer la alternativa gratuita a cualquier agente. El Programa Estatal de Asistencia sobre Seguros de Salud de Arizona es el Arizona State Health Insurance Assistance Program (SHIP), a cargo de el Arizona Department of Economic Security. Sus consejeros no venden seguros y pueden hablar con usted sobre todos los planes del mercado, incluidos los que nosotros no representamos. Llame al 1-800-432-4040 o visite <a href=\"https://azship.org/\" rel=\"nofollow\">la página del programa</a>.",
+              "Si pagar Medicare le resulta difícil, solicite uno de los <a href=\"/blog/medicare-savings-programs.html\">Programas de Ahorro de Medicare</a> a través de AHCCCS, la agencia de Medicaid de Arizona; las solicitudes se hacen por <a href=\"https://www.healthearizonaplus.gov\" rel=\"nofollow\">Health-e-Arizona Plus</a> o al 1-800-654-8713. La <a href=\"/blog/extra-help-explained.html\">Ayuda Adicional (Extra Help)</a> para los costos de medicamentos de la Parte D es un programa federal aparte que se solicita a través del Seguro Social, y nuestro <a href=\"/prescription-drug-assistance.html\">buscador de asistencia para medicamentos</a> muestra otros programas por medicamento."
+            ]
+          },
+          {
+            "h2": "Cómo trabaja AltaMedicare con los residentes de Arizona",
+            "parasHtml": [
+              "AltaMedicare es una agencia independiente de Medicare con sede en Alpine, Utah. <a href=\"/about.html\">Bret Swope</a>, el agente que la fundó, tiene licencia para vender planes de Medicare en Arizona y trabaja con los residentes de Arizona por teléfono y por video. No tenemos una oficina en Arizona y no vamos a aparentar que estamos a la vuelta de la esquina. Lo que usted recibe es una persona que contesta su propio teléfono, compara los planes que él representa y que están disponibles en su domicilio, y le explica las ventajas y desventajas en lenguaje sencillo. No hay ningún cargo: a los agentes les pagan las compañías de seguros, y su prima es la misma de cualquier forma. <a href=\"/contact.html\">Haga una pregunta o programe una llamada</a>."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Arizona tiene una regla de cumpleaños para Medigap?",
+            "a": "No. Según el resumen de reglas estatales de la NAIC de mayo de 2026, Arizona no tiene regla de cumpleaños. Fuera de su Período de Inscripción Abierta de Medigap o de otra situación de emisión garantizada, las aseguradoras pueden hacer preguntas de salud antes de venderle una póliza."
+          },
+          {
+            "q": "¿Puedo comprar una póliza Medigap en Arizona si tengo menos de 65 años?",
+            "a": "La ley de Arizona no obliga a las aseguradoras a ofrecer Medigap a personas menores de 65 años. Algunas pueden hacerlo por decisión propia. Usted obtiene un Período de Inscripción Abierta de Medigap completo y garantizado cuando cumple 65 años y tiene la Parte B."
+          },
+          {
+            "q": "¿Dónde puedo obtener consejería gratuita e imparcial sobre Medicare en Arizona?",
+            "a": "El Programa Estatal de Asistencia sobre Seguros de Salud de Arizona es el Arizona State Health Insurance Assistance Program (SHIP). Sus consejeros no venden seguros. El número de teléfono es 1-800-432-4040."
+          },
+          {
+            "q": "¿AltaMedicare está ubicada en Arizona?",
+            "a": "No. AltaMedicare tiene su sede en Alpine, Utah. Bret Swope tiene licencia para ayudar a los beneficiarios de Medicare en Arizona y trabaja con los residentes de Arizona por teléfono y por video."
+          }
+        ]
+      },
+      {
+        "slug": "colorado",
+        "title": "Ayuda con Medicare en Colorado | AltaMedicare",
+        "description": "Ayuda con Medicare para residentes de Colorado por teléfono o video: acceso a Medigap antes de los 65, Medicare Advantage para 2027, la Parte D y consejería estatal gratuita.",
+        "h1": "Ayuda con Medicare en Colorado",
+        "ledeHtml": "Lo que cambia en Medicare cuando usted vive en Colorado &mdash; las reglas de Medigap propias del estado, cómo se ve Medicare Advantage para 2027 y dónde obtener ayuda gratuita &mdash; de un agente con licencia que trabaja con los residentes de Colorado por teléfono y por video.",
+        "sections": [
+          {
+            "h2": "Medigap en Colorado: acceso antes de los 65, pero sin regla de cumpleaños",
+            "parasHtml": [
+              "Los beneficios de Medigap están estandarizados a nivel nacional; las reglas de compra son las de Colorado. Vale la pena conocer dos. Primero, Colorado <strong>exige que las aseguradoras ofrezcan Medigap a personas menores de 65 años</strong> que tienen Medicare por una discapacidad o por insuficiencia renal: según el reglamento estatal del seguro suplementario (3 CCR 702-4, Regulation 4-3-1), no pueden rechazarlo ni fijar el precio según su salud si usted solicita dentro de los seis meses siguientes a su inscripción en la Parte B. Muchos estados no tienen esa protección.",
+              "Segundo, Colorado <strong>no tiene &ldquo;regla de cumpleaños&rdquo;</strong>, según el resumen de mayo de 2026 de la National Association of Insurance Commissioners (NAIC). No hay un período anual para cambiar de póliza Medigap sin preguntas de salud, así que una vez que termina su período inicial, pasarse a otra póliza generalmente implica una evaluación médica. La lección práctica es elegir con cuidado la primera vez, y fijarse en cómo una compañía ajusta sus precios con el tiempo y no solo en la prima inicial."
+            ]
+          },
+          {
+            "h2": "Medicare Advantage y la Parte D en Colorado para 2027",
+            "parasHtml": [
+              "La hoja informativa estatal de CMS para 2027 cuenta 104 planes Medicare Advantage en Colorado (107 en 2026). Se concentran a lo largo del Front Range. Los planes se aprueban por área de servicio, y el análisis de KFF para 2027 incluye a Colorado entre los estados donde por lo menos un condado no tiene ningún plan Medicare Advantage de inscripción general con cobertura de medicamentos &mdash; así que en partes de las montañas y de las llanuras del este, Medicare Original con una póliza Medigap y un plan de la Parte D puede ser la opción realista. Los planes independientes de la Parte D se venden en todo el estado: Colorado es su propia región de la Parte D."
+            ]
+          },
+          {
+            "h2": "Consejería gratuita y ayuda con los costos en Colorado",
+            "parasHtml": [
+              "Usted debe conocer la alternativa gratuita a cualquier agente. El Programa Estatal de Asistencia sobre Seguros de Salud de Colorado es el Colorado State Health Insurance Assistance Program (SHIP). Sus consejeros no venden seguros y pueden hablar con usted sobre todos los planes del mercado, incluidos los que nosotros no representamos. Llame al 1-888-696-7213 o visite <a href=\"https://www.shiphelp.org/ships/colorado/\" rel=\"nofollow\">la página del programa</a>.",
+              "Si pagar Medicare le resulta difícil, solicite uno de los <a href=\"/blog/medicare-savings-programs.html\">Programas de Ahorro de Medicare</a> a través de Health First Colorado, el programa de Medicaid de Colorado; las solicitudes se hacen por <a href=\"https://co.gov/peak\" rel=\"nofollow\">Colorado PEAK</a> o al 1-800-221-3943. La <a href=\"/blog/extra-help-explained.html\">Ayuda Adicional (Extra Help)</a> para los costos de medicamentos de la Parte D es un programa federal aparte que se solicita a través del Seguro Social, y nuestro <a href=\"/prescription-drug-assistance.html\">buscador de asistencia para medicamentos</a> muestra otros programas por medicamento."
+            ]
+          },
+          {
+            "h2": "Cómo trabaja AltaMedicare con los residentes de Colorado",
+            "parasHtml": [
+              "AltaMedicare es una agencia independiente de Medicare con sede en Alpine, Utah. <a href=\"/about.html\">Bret Swope</a>, el agente que la fundó, tiene licencia para vender planes de Medicare en Colorado y trabaja con los residentes de Colorado por teléfono y por video. No tenemos una oficina en Colorado y no vamos a aparentar que estamos a la vuelta de la esquina. Lo que usted recibe es una persona que contesta su propio teléfono, compara los planes que él representa y que están disponibles en su domicilio, y le explica las ventajas y desventajas en lenguaje sencillo. No hay ningún cargo: a los agentes les pagan las compañías de seguros, y su prima es la misma de cualquier forma. <a href=\"/contact.html\">Haga una pregunta o programe una llamada</a>."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Puedo obtener una póliza Medigap en Colorado si tengo menos de 65 años?",
+            "a": "Sí. Colorado exige que las aseguradoras ofrezcan Medigap a personas menores de 65 años que tienen Medicare por discapacidad o enfermedad renal en etapa terminal, sin rechazo por motivos de salud, si solicitan dentro de los seis meses siguientes a su inscripción en la Parte B."
+          },
+          {
+            "q": "¿Colorado tiene una regla de cumpleaños para Medigap?",
+            "a": "No. Según el resumen de reglas estatales de la NAIC de mayo de 2026, Colorado no tiene regla de cumpleaños. Fuera de una situación de emisión garantizada, cambiar de póliza Medigap normalmente requiere responder preguntas de salud."
+          },
+          {
+            "q": "¿Dónde puedo obtener consejería gratuita e imparcial sobre Medicare en Colorado?",
+            "a": "El Programa Estatal de Asistencia sobre Seguros de Salud de Colorado es el Colorado State Health Insurance Assistance Program (SHIP). Sus consejeros no venden seguros. El número de teléfono es 1-888-696-7213."
+          },
+          {
+            "q": "¿AltaMedicare está ubicada en Colorado?",
+            "a": "No. AltaMedicare tiene su sede en Alpine, Utah. Bret Swope tiene licencia para ayudar a los beneficiarios de Medicare en Colorado y trabaja con los residentes de Colorado por teléfono y por video."
+          }
+        ]
+      },
+      {
+        "slug": "idaho",
+        "title": "Ayuda con Medicare en Idaho | AltaMedicare",
+        "description": "Ayuda con Medicare para residentes de Idaho por teléfono o video: la regla de cumpleaños de Medigap y la calificación comunitaria en Idaho, Medicare Advantage para 2027 y consejería gratuita de SHIBA.",
+        "h1": "Ayuda con Medicare en Idaho",
+        "ledeHtml": "Lo que cambia en Medicare cuando usted vive en Idaho &mdash; las reglas de Medigap propias del estado, cómo se ve Medicare Advantage para 2027 y dónde obtener ayuda gratuita &mdash; de un agente con licencia que trabaja con los residentes de Idaho por teléfono y por video.",
+        "sections": [
+          {
+            "h2": "Medigap en Idaho: regla de cumpleaños y calificación comunitaria",
+            "parasHtml": [
+              "Idaho tiene algunas de las reglas de Medigap más favorables para el consumidor de la región, y cambiaron hace tan poco que muchos consejos en internet están desactualizados. Desde el 1 de marzo de 2022, Idaho tiene una <strong>regla de cumpleaños</strong>: si usted ya tiene una póliza Medigap, cada año dispone de 63 días a partir de su cumpleaños para cambiarse a un plan comparable o de menor cobertura de cualquier compañía, sin preguntas de salud. Le permite buscar un mejor precio por la misma cobertura; no le permite pasar a una cobertura más amplia ni comprar Medigap por primera vez.",
+              "Idaho también cambió la forma de fijar los precios. En las pólizas Medigap emitidas después del 28 de febrero de 2022, las aseguradoras no pueden basar su prima en su edad (IDAPA 18.04.10) &mdash; eso es calificación comunitaria, así que a una persona de 78 años y a una de 66 con el mismo plan y la misma compañía no se les cobra distinto por la edad. Además, Idaho exige que las aseguradoras ofrezcan Medigap a personas <strong>menores de 65 años</strong> con Medicare por discapacidad o insuficiencia renal, con un período de inscripción de seis meses y un tope en lo que se les puede cobrar. El Department of Insurance publica las tablas de tarifas vigentes en su <a href=\"https://doi.idaho.gov/shiba/new-to-medicare/medicare-supplement-medigap/\" rel=\"nofollow\">página de Medigap</a>."
+            ]
+          },
+          {
+            "h2": "Medicare Advantage y la Parte D en Idaho para 2027",
+            "parasHtml": [
+              "La hoja informativa estatal de CMS para 2027 cuenta 44 planes Medicare Advantage en Idaho (48 en 2026). La disponibilidad depende de su condado: la mayoría de las opciones están en el Treasure Valley y otros centros de población, y el análisis de KFF para 2027 incluye a Idaho entre los estados donde por lo menos un condado no tiene ningún plan Medicare Advantage de inscripción general con cobertura de medicamentos. En cuanto a la Parte D independiente, Idaho comparte región con Utah, así que los mismos planes de medicamentos se venden en ambos estados &mdash; consulte nuestra <a href=\"/utah/part-d.html\">guía de la Parte D</a> para saber cómo compararlos."
+            ]
+          },
+          {
+            "h2": "Consejería gratuita y ayuda con los costos en Idaho",
+            "parasHtml": [
+              "Usted debe conocer la alternativa gratuita a cualquier agente. El Programa Estatal de Asistencia sobre Seguros de Salud de Idaho es el SHIBA (Senior Health Insurance Benefits Advisors), a cargo de el Idaho Department of Insurance. Sus consejeros no venden seguros y pueden hablar con usted sobre todos los planes del mercado, incluidos los que nosotros no representamos. Llame al 1-800-247-4422 o visite <a href=\"https://doi.idaho.gov/shiba/\" rel=\"nofollow\">la página del programa</a>.",
+              "Si pagar Medicare le resulta difícil, solicite uno de los <a href=\"/blog/medicare-savings-programs.html\">Programas de Ahorro de Medicare</a> a través de Idaho Medicaid, a cargo del Department of Health and Welfare; las solicitudes se hacen por <a href=\"https://idalink.idaho.gov\" rel=\"nofollow\">idalink</a> o al 1-877-456-1233. La <a href=\"/blog/extra-help-explained.html\">Ayuda Adicional (Extra Help)</a> para los costos de medicamentos de la Parte D es un programa federal aparte que se solicita a través del Seguro Social, y nuestro <a href=\"/prescription-drug-assistance.html\">buscador de asistencia para medicamentos</a> muestra otros programas por medicamento."
+            ]
+          },
+          {
+            "h2": "Cómo trabaja AltaMedicare con los residentes de Idaho",
+            "parasHtml": [
+              "AltaMedicare es una agencia independiente de Medicare con sede en Alpine, Utah. <a href=\"/about.html\">Bret Swope</a>, el agente que la fundó, tiene licencia para vender planes de Medicare en Idaho y trabaja con los residentes de Idaho por teléfono y por video. No tenemos una oficina en Idaho y no vamos a aparentar que estamos a la vuelta de la esquina. Lo que usted recibe es una persona que contesta su propio teléfono, compara los planes que él representa y que están disponibles en su domicilio, y le explica las ventajas y desventajas en lenguaje sencillo. No hay ningún cargo: a los agentes les pagan las compañías de seguros, y su prima es la misma de cualquier forma. <a href=\"/contact.html\">Haga una pregunta o programe una llamada</a>."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Cómo funciona la regla de cumpleaños de Medigap en Idaho?",
+            "a": "Si usted ya tiene una póliza Medigap, cada año dispone de 63 días a partir de su cumpleaños para cambiarse a un plan Medigap comparable o de menor cobertura de cualquier aseguradora sin evaluación médica. La regla se aplica a los cambios hechos a partir del 1 de marzo de 2022. No sirve para mejorar la cobertura ni para comprar una primera póliza."
+          },
+          {
+            "q": "¿Las primas de Medigap en Idaho suben a medida que envejezco?",
+            "a": "En las pólizas emitidas después del 28 de febrero de 2022, Idaho no permite que las aseguradoras basen las primas de Medigap en su edad. Las primas aún pueden cambiar por otras razones, como el aumento de los costos médicos."
+          },
+          {
+            "q": "¿Dónde puedo obtener consejería gratuita e imparcial sobre Medicare en Idaho?",
+            "a": "El Programa Estatal de Asistencia sobre Seguros de Salud de Idaho es el SHIBA (Senior Health Insurance Benefits Advisors). Sus consejeros no venden seguros. El número de teléfono es 1-800-247-4422."
+          },
+          {
+            "q": "¿AltaMedicare está ubicada en Idaho?",
+            "a": "No. AltaMedicare tiene su sede en Alpine, Utah. Bret Swope tiene licencia para ayudar a los beneficiarios de Medicare en Idaho y trabaja con los residentes de Idaho por teléfono y por video."
+          }
+        ]
+      },
+      {
+        "slug": "nevada",
+        "title": "Ayuda con Medicare en Nevada | AltaMedicare",
+        "description": "Ayuda con Medicare para residentes de Nevada por teléfono o video: la regla de cumpleaños de Medigap en Nevada, los nuevos derechos antes de los 65, Medicare Advantage para 2027 y consejería gratuita de MAP.",
+        "h1": "Ayuda con Medicare en Nevada",
+        "ledeHtml": "Lo que cambia en Medicare cuando usted vive en Nevada &mdash; las reglas de Medigap propias del estado, cómo se ve Medicare Advantage para 2027 y dónde obtener ayuda gratuita &mdash; de un agente con licencia que trabaja con los residentes de Nevada por teléfono y por video.",
+        "sections": [
+          {
+            "h2": "Medigap en Nevada: regla de cumpleaños y nuevos derechos antes de los 65",
+            "parasHtml": [
+              "Nevada da a quienes tienen Medigap una oportunidad anual de comparar. Según la <strong>regla de cumpleaños</strong> del estado (NRS 687B.352, vigente desde el 1 de enero de 2022), se abre un período el primer día del mes de su cumpleaños que dura por lo menos 60 días. Durante ese tiempo usted puede pasarse a cualquier póliza Medigap con beneficios iguales o menores, de cualquier compañía que venda en Nevada, y no pueden rechazarlo ni cobrarle más por su salud. Su aseguradora debe enviarle un aviso antes de que se abra el período.",
+              "Hay una ley más reciente que importa si usted califica para Medicare antes de los 65. Desde el 1 de octubre de 2025 (NRS 687B.351), las aseguradoras de Nevada deben ofrecer a las personas <strong>menores de 65 años</strong> con Medicare por discapacidad o enfermedad renal en etapa terminal las mismas pólizas Medigap que venden a quienes acaban de cumplir 65, con garantía durante por lo menos seis meses desde que comienza la Parte B y con límites en la prima. Algunas guías más antiguas, incluso federales, todavía mencionan a Nevada como un estado sin este derecho. Nevada sí permite la calificación por edad cumplida, en la que la prima sube a medida que usted envejece, así que compare compañías con la <a href=\"https://doi.nv.gov/Health_Insurance_Rates/Medicare_Supplement_Rates\" rel=\"nofollow\">información de tarifas del seguro suplementario</a> de la Division of Insurance."
+            ]
+          },
+          {
+            "h2": "Medicare Advantage y la Parte D en Nevada para 2027",
+            "parasHtml": [
+              "El mercado de Medicare Advantage de Nevada son en realidad dos mercados. La hoja informativa estatal de CMS para 2027 cuenta 98 planes (105 en 2026), la mayoría en el condado de Clark y en la zona de Reno, e informa que el 99.08% de las personas con Medicare en Nevada tiene acceso a un plan &mdash; lo que significa que un pequeño número de residentes rurales no tiene ninguno. Si vive fuera de Las Vegas o Reno, verifique lo que se ofrece en su domicilio antes de dar por hecho que Medicare Advantage es una opción. Los planes independientes de la Parte D se venden en todo el estado: Nevada es su propia región de la Parte D."
+            ]
+          },
+          {
+            "h2": "Consejería gratuita y ayuda con los costos en Nevada",
+            "parasHtml": [
+              "Usted debe conocer la alternativa gratuita a cualquier agente. El Programa Estatal de Asistencia sobre Seguros de Salud de Nevada es el Nevada Medicare Assistance Program (MAP), a cargo de la Aging and Disability Services Division del estado. Sus consejeros no venden seguros y pueden hablar con usted sobre todos los planes del mercado, incluidos los que nosotros no representamos. Llame al 1-800-307-4444 o visite <a href=\"https://adsd.nv.gov/Programs/Seniors/Medicare_Assistance_Program_%28MAP%29/MAP_Prog\" rel=\"nofollow\">la página del programa</a>.",
+              "Si pagar Medicare le resulta difícil, solicite uno de los <a href=\"/blog/medicare-savings-programs.html\">Programas de Ahorro de Medicare</a> a través de Nevada Medicaid, cuya elegibilidad administra la Division of Social Services; las solicitudes se hacen por <a href=\"https://accessnevada.nv.gov\" rel=\"nofollow\">Access Nevada</a>. La <a href=\"/blog/extra-help-explained.html\">Ayuda Adicional (Extra Help)</a> para los costos de medicamentos de la Parte D es un programa federal aparte que se solicita a través del Seguro Social, y nuestro <a href=\"/prescription-drug-assistance.html\">buscador de asistencia para medicamentos</a> muestra otros programas por medicamento."
+            ]
+          },
+          {
+            "h2": "Cómo trabaja AltaMedicare con los residentes de Nevada",
+            "parasHtml": [
+              "AltaMedicare es una agencia independiente de Medicare con sede en Alpine, Utah. <a href=\"/about.html\">Bret Swope</a>, el agente que la fundó, tiene licencia para vender planes de Medicare en Nevada y trabaja con los residentes de Nevada por teléfono y por video. No tenemos una oficina en Nevada y no vamos a aparentar que estamos a la vuelta de la esquina. Lo que usted recibe es una persona que contesta su propio teléfono, compara los planes que él representa y que están disponibles en su domicilio, y le explica las ventajas y desventajas en lenguaje sencillo. No hay ningún cargo: a los agentes les pagan las compañías de seguros, y su prima es la misma de cualquier forma. <a href=\"/contact.html\">Haga una pregunta o programe una llamada</a>."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Cómo funciona la regla de cumpleaños de Medigap en Nevada?",
+            "a": "Cada año, a partir del primer día del mes de su cumpleaños y durante por lo menos 60 días, usted puede cambiarse a cualquier póliza Medigap con beneficios iguales o menores de cualquier aseguradora en Nevada sin evaluación médica. La regla está vigente desde el 1 de enero de 2022."
+          },
+          {
+            "q": "¿Puedo comprar Medigap en Nevada si tengo menos de 65 años?",
+            "a": "Sí, desde el 1 de octubre de 2025. La ley de Nevada exige que las aseguradoras ofrezcan sus pólizas Medigap a personas menores de 65 años que tienen Medicare por discapacidad o enfermedad renal en etapa terminal, con garantía durante por lo menos seis meses desde que comienza la inscripción en la Parte B y con topes en la prima."
+          },
+          {
+            "q": "¿Dónde puedo obtener consejería gratuita e imparcial sobre Medicare en Nevada?",
+            "a": "El Programa Estatal de Asistencia sobre Seguros de Salud de Nevada es el Nevada Medicare Assistance Program (MAP). Sus consejeros no venden seguros. El número de teléfono es 1-800-307-4444."
+          },
+          {
+            "q": "¿AltaMedicare está ubicada en Nevada?",
+            "a": "No. AltaMedicare tiene su sede en Alpine, Utah. Bret Swope tiene licencia para ayudar a los beneficiarios de Medicare en Nevada y trabaja con los residentes de Nevada por teléfono y por video."
+          }
+        ]
+      },
+      {
+        "slug": "wyoming",
+        "title": "Ayuda con Medicare en Wyoming | AltaMedicare",
+        "description": "Ayuda con Medicare para residentes de Wyoming por teléfono o video: la nueva regla de cumpleaños de Medigap en Wyoming, un mercado limitado de Medicare Advantage para 2027 y consejería gratuita de WSHIIP.",
+        "h1": "Ayuda con Medicare en Wyoming",
+        "ledeHtml": "Lo que cambia en Medicare cuando usted vive en Wyoming &mdash; las reglas de Medigap propias del estado, cómo se ve Medicare Advantage para 2027 y dónde obtener ayuda gratuita &mdash; de un agente con licencia que trabaja con los residentes de Wyoming por teléfono y por video.",
+        "sections": [
+          {
+            "h2": "Medigap en Wyoming: una nueva regla de cumpleaños",
+            "parasHtml": [
+              "La mayoría de las personas con Medicare en Wyoming combinan Medicare Original con una póliza Medigap, y el estado hizo recientemente que eso sea más llevadero. Los reglamentos de seguros de Wyoming (Chapter 35) ahora incluyen una <strong>regla de cumpleaños</strong> para los cambios hechos a partir del 1 de junio de 2025: si usted ya tiene una póliza Medigap, cada año dispone de 63 días a partir de su cumpleaños para pasarse a un plan comparable o de menor cobertura de cualquier compañía, sin preguntas de salud. Es una forma de buscar mejor precio por la cobertura que ya tiene, no de mejorarla ni de comprar una primera póliza.",
+              "Hay dos límites que conviene conocer. Wyoming <strong>no exige que las aseguradoras vendan Medigap a personas menores de 65 años</strong>, así que si usted tiene Medicare por una discapacidad, su período garantizado llega cuando cumple 65. Y Wyoming permite la calificación por edad cumplida, en la que la prima sube a medida que usted envejece, que es justamente la razón por la que la regla de cumpleaños resulta útil. El Wyoming Department of Insurance publica cada año una guía del comprador de Medigap y Medicare Advantage en su <a href=\"https://doi.wyo.gov/consumers\" rel=\"nofollow\">página para consumidores</a>."
+            ]
+          },
+          {
+            "h2": "Medicare Advantage y la Parte D en Wyoming para 2027",
+            "parasHtml": [
+              "Wyoming tiene el mercado de Medicare Advantage más reducido de todos los estados donde atendemos. La hoja informativa estatal de CMS para 2027 cuenta solo 8 planes en todo el estado, frente a 14 en 2026, aunque informa que todos los condados tienen acceso a por lo menos uno. Con tan pocos planes, y con trayectos largos para recibir atención que a veces cruzan los límites del estado, la pregunta sobre la red importa aquí todavía más: confirme que los médicos y hospitales que usted realmente usa aceptan el plan. En cuanto a la Parte D independiente, Wyoming está agrupado con Iowa, Minnesota, Montana, Nebraska, North Dakota y South Dakota, y los mismos planes de medicamentos se venden en todo el estado."
+            ]
+          },
+          {
+            "h2": "Consejería gratuita y ayuda con los costos en Wyoming",
+            "parasHtml": [
+              "Usted debe conocer la alternativa gratuita a cualquier agente. El Programa Estatal de Asistencia sobre Seguros de Salud de Wyoming es el Wyoming State Health Insurance Information Program (WSHIIP), a cargo de Wyoming Senior Citizens, Inc.. Sus consejeros no venden seguros y pueden hablar con usted sobre todos los planes del mercado, incluidos los que nosotros no representamos. Llame al 1-800-856-4398 o visite <a href=\"https://www.wyomingseniors.com/services/wyoming-state-health-insurance-information-program\" rel=\"nofollow\">la página del programa</a>.",
+              "Si pagar Medicare le resulta difícil, solicite uno de los <a href=\"/blog/medicare-savings-programs.html\">Programas de Ahorro de Medicare</a> a través de Wyoming Medicaid, parte del Wyoming Department of Health; las solicitudes se hacen por <a href=\"https://www.wesystem.wyo.gov\" rel=\"nofollow\">el portal WES</a> o al 1-855-294-2127. La <a href=\"/blog/extra-help-explained.html\">Ayuda Adicional (Extra Help)</a> para los costos de medicamentos de la Parte D es un programa federal aparte que se solicita a través del Seguro Social, y nuestro <a href=\"/prescription-drug-assistance.html\">buscador de asistencia para medicamentos</a> muestra otros programas por medicamento."
+            ]
+          },
+          {
+            "h2": "Cómo trabaja AltaMedicare con los residentes de Wyoming",
+            "parasHtml": [
+              "AltaMedicare es una agencia independiente de Medicare con sede en Alpine, Utah. <a href=\"/about.html\">Bret Swope</a>, el agente que la fundó, tiene licencia para vender planes de Medicare en Wyoming y trabaja con los residentes de Wyoming por teléfono y por video. No tenemos una oficina en Wyoming y no vamos a aparentar que estamos a la vuelta de la esquina. Lo que usted recibe es una persona que contesta su propio teléfono, compara los planes que él representa y que están disponibles en su domicilio, y le explica las ventajas y desventajas en lenguaje sencillo. No hay ningún cargo: a los agentes les pagan las compañías de seguros, y su prima es la misma de cualquier forma. <a href=\"/contact.html\">Haga una pregunta o programe una llamada</a>."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Wyoming tiene una regla de cumpleaños para Medigap?",
+            "a": "Sí. Para los cambios hechos a partir del 1 de junio de 2025, quienes tienen una póliza Medigap en Wyoming disponen cada año de 63 días a partir de su cumpleaños para cambiarse a un plan Medigap comparable o de menor cobertura de cualquier aseguradora sin evaluación médica."
+          },
+          {
+            "q": "¿Hay Medicare Advantage disponible en Wyoming?",
+            "a": "Sí, pero las opciones son limitadas. La hoja informativa estatal de CMS para 2027 indica 8 planes Medicare Advantage en Wyoming, frente a 14 en 2026, con por lo menos uno disponible en cada condado. No todos los planes se ofrecen en todas las zonas."
+          },
+          {
+            "q": "¿Dónde puedo obtener consejería gratuita e imparcial sobre Medicare en Wyoming?",
+            "a": "El Programa Estatal de Asistencia sobre Seguros de Salud de Wyoming es el Wyoming State Health Insurance Information Program (WSHIIP). Sus consejeros no venden seguros. El número de teléfono es 1-800-856-4398."
+          },
+          {
+            "q": "¿AltaMedicare está ubicada en Wyoming?",
+            "a": "No. AltaMedicare tiene su sede en Alpine, Utah. Bret Swope tiene licencia para ayudar a los beneficiarios de Medicare en Wyoming y trabaja con los residentes de Wyoming por teléfono y por video."
           }
         ]
       }

@@ -9,7 +9,7 @@ import LocationTools from './LocationTools.astro';
 import LocationFaq from './LocationFaq.astro';
 import LocationCTA from './LocationCTA.astro';
 import LocationBreadcrumb from './LocationBreadcrumb.astro';
-import { getLocationCopy, hubHref, pageHref, parentStateHub, placeFromSlug, PLACES, type Crumb } from '../../data/places';
+import { getLocationCopy, hubHref, pageHref, parentStateHub, placeFromSlug, PLACES, OTHER_STATES, UTAH, type Crumb } from '../../data/places';
 import { PHONE_DISPLAY } from '../../consts';
 import { CURRENT } from '../../data/figures';
 import { DEFAULT_LOCALE, getLangFromUrl, getLocaleMeta, pageSlugFromUrl, t } from '../../i18n/locales';
@@ -21,6 +21,11 @@ const { place } = placeFromSlug(slug)!;
 const n = place.name;
 const copy = getLocationCopy(lang);
 const c = copy.overview;
+// A 'hub' place is another state Bret is licensed in: one page, no sub-pages,
+// and he is NOT local there. So the hub renders its own `overview.local` copy
+// plus the federal (state-neutral) blocks only, and skips every shared string
+// that says "local agent" or links to a state sub-page that does not exist.
+const isHub = place.kind === 'hub';
 const shell = copy.shell;
 const usd = (v: number) => `$${v.toLocaleString('en-US')}`;
 const vars = { placeName: n, year: CURRENT.year, partDAnnualCap: usd(CURRENT.partD.annualCap), phone: PHONE_DISPLAY };
@@ -60,7 +65,7 @@ const local = ((c.local as LocalCopy[] | undefined) ?? []).find((l) => l.slug ==
 const pageTitle = interp(local?.title ?? c.title, vars);
 const pageDescription = interp(local?.description ?? c.description, vars);
 
-const faqs = [...(local?.faqs ?? []), ...c.faqs].map((f) => ({ q: interp(f.q, vars), a: interp(f.a, vars) }));
+const faqs = [...(local?.faqs ?? []), ...(isHub ? [] : c.faqs)].map((f) => ({ q: interp(f.q, vars), a: interp(f.a, vars) }));
 const faqLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -80,7 +85,7 @@ const breadcrumbLd = {
 // InsuranceAgency by @id — never a second LocalBusiness, because there is no
 // office in each county and the markup must not imply one.
 const serviceLd =
-  place.kind === 'county'
+  place.kind === 'county' || isHub
     ? {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -89,11 +94,28 @@ const serviceLd =
         url: `${SITE}${canonical}`,
         provider: { '@id': `${SITE}/#organization` },
         areaServed: {
-          '@type': 'AdministrativeArea',
+          '@type': isHub ? 'State' : 'AdministrativeArea',
           name: place.stateName ? `${n}, ${place.stateName}` : n,
         },
       }
     : null;
+// "Read the full guide" targets. Utah and its counties link to the Utah
+// sub-pages; a hub state links to the national guides, with labels that do not
+// claim a state-specific page.
+const guide = isHub
+  ? {
+      ma: { href: localizeHref('/medicare-advantage', lang), label: t('location.guideMa', lang) },
+      ms: { href: localizeHref('/medicare-supplement', lang), label: t('location.guideMs', lang) },
+      pd: { href: localizeHref('/prescription-drug-plans', lang), label: t('location.guidePd', lang) },
+    }
+  : {
+      ma: { href: localizeHref(pageHref(place, 'medicare-advantage'), lang), label: interp(c.maLinkLabelHtml as string, vars) },
+      ms: { href: localizeHref(pageHref(topicPlace, 'medicare-supplement'), lang), label: interp(c.msLinkLabelHtml as string, topicVars) },
+      pd: { href: localizeHref(pageHref(topicPlace, 'part-d'), lang), label: interp(c.pdLinkLabelHtml as string, topicVars) },
+    };
+// Every licensed state except the current one — shown on state-level pages so
+// the state hubs are reachable from each other through crawlable links.
+const otherStates = place.kind === 'county' ? [] : [UTAH, ...OTHER_STATES].filter((p) => p.slug !== place.slug);
 ---
 
 <MainLayout
@@ -132,6 +154,7 @@ const serviceLd =
     </section>
   )}
 
+  {!isHub && (
   <section class={local ? 'section-tinted' : 'section-white'}>
     <div class="container content-narrow">
       <h2>{interp(c.s1H2 as string, vars)}</h2>
@@ -143,20 +166,21 @@ const serviceLd =
       <p set:html={interp(c.s1P3Html as string, vars)}></p>
     </div>
   </section>
+  )}
 
   <section class={local ? 'section-white' : 'section-tinted'}>
     <div class="container content-narrow">
       <h2>{interp(c.maH2 as string, vars)}</h2>
       <p set:html={interp(c.maPHtml as string, vars)}></p>
-      <p><a href={localizeHref(pageHref(place, 'medicare-advantage'), lang)}><strong set:html={interp(c.maLinkLabelHtml as string, vars)} /></a></p>
+      <p><a href={guide.ma.href}><strong set:html={guide.ma.label} /></a></p>
 
       <h2>{interp(c.msH2 as string, vars)}</h2>
       <p set:html={interp(c.msPHtml as string, vars)}></p>
-      <p><a href={localizeHref(pageHref(topicPlace, 'medicare-supplement'), lang)}><strong set:html={interp(c.msLinkLabelHtml as string, topicVars)} /></a></p>
+      <p><a href={guide.ms.href}><strong set:html={guide.ms.label} /></a></p>
 
       <h2>{interp(c.pdH2 as string, vars)}</h2>
       <p set:html={interp(c.pdPHtml as string, vars)}></p>
-      <p><a href={localizeHref(pageHref(topicPlace, 'part-d'), lang)}><strong set:html={interp(c.pdLinkLabelHtml as string, topicVars)} /></a></p>
+      <p><a href={guide.pd.href}><strong set:html={guide.pd.label} /></a></p>
     </div>
   </section>
 
@@ -166,8 +190,12 @@ const serviceLd =
       <p set:html={interp(c.t65P1Html as string, vars)}></p>
       <p set:html={interp(c.t65P2Html as string, vars)}></p>
 
-      <h2>{interp(c.helpH2 as string, vars)}</h2>
-      <p set:html={interp(c.helpPHtml as string, vars)}></p>
+      {!isHub && (
+        <>
+          <h2>{interp(c.helpH2 as string, vars)}</h2>
+          <p set:html={interp(c.helpPHtml as string, vars)}></p>
+        </>
+      )}
 
       {/* State hubs had no link to their own county pages — not in <main>, not
           anywhere in the document — so the parent→child relationship existed
@@ -180,6 +208,18 @@ const serviceLd =
           <ul>
             {childCounties.map((cp) => (
               <li><a href={localizeHref(hubHref(cp), lang)}>{cp.name}</a></li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {otherStates.length > 0 && (
+        <>
+          <h2>{t('location.statesH2', lang)}</h2>
+          <p>{t('location.statesIntro', lang)}</p>
+          <ul>
+            {otherStates.map((sp) => (
+              <li><a href={localizeHref(hubHref(sp), lang)}>{interp(shell.crumbPlace, { placeName: sp.name })}</a></li>
             ))}
           </ul>
         </>

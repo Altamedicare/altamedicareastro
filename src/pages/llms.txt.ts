@@ -34,6 +34,7 @@ export const GET: APIRoute = async () => {
   ].join('\n');
 
   const states = PLACES.filter((p) => p.kind === 'state');
+  const hubs = PLACES.filter((p) => p.kind === 'hub');
   const counties = PLACES.filter((p) => p.kind === 'county');
 
   const sections: string[] = [];
@@ -41,7 +42,7 @@ export const GET: APIRoute = async () => {
   sections.push(
     `# AltaMedicare`,
     ``,
-    `> Independent, plain-English Medicare guidance for Utah from Bret Swope, a licensed local agent in Alpine, UT. Free help understanding Medicare and comparing Medicare Advantage, Medigap (Medicare Supplement), and Part D — plus interactive calculators. Phone: (435) 292-5548.`,
+    `> Independent, plain-English Medicare guidance from Bret Swope, a licensed Medicare agent based in Alpine, Utah, who is licensed in Utah, Arizona, Colorado, Idaho, Nevada, and Wyoming. Free help understanding Medicare and comparing Medicare Advantage, Medigap (Medicare Supplement), and Part D — plus interactive calculators. Phone: (435) 292-5548.`,
     ``,
     `AltaMedicare publishes evergreen educational content and free tools. We do not rank carriers, publish plan counts, or push "best plans" — plan comparisons and enrollment happen through a secure SunFire portal or by talking with Bret. All dollar figures are for 2026.`,
   );
@@ -87,6 +88,15 @@ export const GET: APIRoute = async () => {
 
   if (states.length) {
     sections.push(``, `## Medicare in Utah`, ...states.map(placeBlock));
+  }
+  if (hubs.length) {
+    sections.push(
+      ``,
+      `## Other states served`,
+      ...hubs.map((p) =>
+        link(`Medicare in ${p.name}`, hubHref(p), `State-specific Medicare rules, free counseling contacts, and help by phone or video for ${p.name} residents.`),
+      ),
+    );
   }
   if (counties.length) {
     sections.push(``, `## Utah Counties`, ...counties.map(placeBlock));
