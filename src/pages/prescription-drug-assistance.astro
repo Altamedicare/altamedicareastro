@@ -1,0 +1,1197 @@
+---
+// Prescription Drug Assistance — the finder hub.
+//
+// This page used to be a hand-written static file
+// (public/prescription-drug-assistance.html) that bypassed MainLayout, so it
+// had no site header, navigation or footer and carried a private copy of the
+// business schema. It now renders through MainLayout at the SAME URL
+// (/prescription-drug-assistance) with the same title, description, canonical
+// and structured data.
+//
+// What did NOT change — the preservation contract for this page:
+//   • Program data still arrives from /drug-assistance-data.js (single source:
+//     src/data/drugAssistance.ts) and the estimator figures from
+//     /medicare-figures.js. Nothing is duplicated here.
+//   • Finder logic (record precedence, drug→condition index, programMatches,
+//     sort order, typicalLine, modal content) is the original logic verbatim;
+//     only the markup it emits was restyled.
+//   • Estimator maths (FPL table, 150/160, 300/400, 400/500 tiers, MSP limits
+//     from MEDICARE_FIGURES) is untouched.
+//   • Every checklist item, tool link, reading link, FAQ and disclaimer.
+//
+// The #all-medications directory is rendered from the record registry at build
+// time, so it can no longer drift from it (it used to be regenerated into the
+// static file by scripts/gen-rx-directory.mjs).
+//
+// All classes are prefixed `rx-` and styles are `is:inline` (unscoped) because
+// most of the finder markup is created by script and would not carry Astro's
+// scope attribute.
+import MainLayout from '../layouts/MainLayout.astro';
+import { MEDICATION_ASSISTANCE } from '../data/medicationAssistance';
+import { CONDITIONS } from '../data/conditions';
+
+const title = 'Prescription Drug Assistance Finder | Help Paying for Medications | AltaMedicare';
+const description =
+  'Find help paying for expensive prescriptions. Search a medication to see Medicare Extra Help, copay grant foundations, manufacturer patient assistance programs, and discount resources you may qualify for.';
+
+// Directory groups: one group per condition that has at least one record,
+// in conditions.ts order, medications A–Z. A medication appears under every
+// condition it treats (same rule the generator used).
+const groups = CONDITIONS.map((c) => ({
+  key: c.key,
+  label: c.label.trim(),
+  drugs: MEDICATION_ASSISTANCE.filter((r) => r.conditions.includes(c.key)).sort((a, b) =>
+    a.brandName.localeCompare(b.brandName),
+  ),
+})).filter((g) => g.drugs.length > 0);
+const medCount = MEDICATION_ASSISTANCE.length;
+
+const webAppLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Prescription Drug Assistance Finder',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description:
+    'Search a medication to find Medicare Extra Help, nonprofit copay grant foundations, manufacturer patient assistance programs, and prescription discount resources that may lower your drug costs.',
+};
+// FAQ structured data — carried over unchanged from the static page.
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    ['What is Medicare Extra Help?', 'Extra Help (also called the Part D Low-Income Subsidy or LIS) is a federal program that lowers or eliminates Part D premiums, deductibles, and copays for people with limited income and resources. You apply free through Social Security.'],
+    ['Can I use a manufacturer copay card if I have Medicare?', 'Usually no. Federal anti-kickback rules generally prohibit people with Medicare or other government drug coverage from using manufacturer copay coupons or savings cards. However, you may still qualify for a manufacturer Patient Assistance Program, which provides the drug free or at low cost to eligible people based on income.'],
+    ['What are copay assistance foundations?', 'Nonprofit foundations such as the PAN Foundation, HealthWell Foundation, Good Days, and the Patient Advocate Foundation Co-Pay Relief Program provide grants that cover out-of-pocket costs for specific diseases. Unlike manufacturer copay cards, these grants can be used by people on Medicare.'],
+    ['How do I qualify for prescription assistance?', 'Most programs use income limits, often a multiple of the federal poverty level, and many are tied to a specific diagnosis. Manufacturer programs typically require you to be uninsured or underinsured. Each program lists its own rules, and a licensed agent can help you apply.'],
+    ['Is this assistance free to apply for?', 'Yes. Every program listed here is free to apply for. Be cautious of anyone who charges a fee to enroll you in Extra Help, a foundation grant, or a manufacturer assistance program.'],
+    ["Does Medicare's $2,000 cap help with drug costs?", 'Yes. Starting in 2025, Medicare Part D limits what you pay out of pocket for covered drugs to $2,000 per year, and the Medicare Prescription Payment Plan lets you spread that amount across monthly installments. Assistance programs can help with costs before and around that cap.'],
+  ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+
+const tools = [
+  { href: '/medicare-formulary-lookup', icon: 'fa-prescription-bottle-medical', title: 'Formulary Lookup', desc: 'See typical Part&nbsp;D coverage &amp; rules.' },
+  { href: '/medicare-drug-cost-calculator', icon: 'fa-pills', title: 'Drug Cost Calculator', desc: 'Estimate costs &amp; generic savings.' },
+  { href: '/medicare-cost-estimator', icon: 'fa-coins', title: 'Cost Estimator', desc: 'Estimate total annual Medicare costs.' },
+  { href: '/medicare-irmaa-calculator', icon: 'fa-sack-dollar', title: 'IRMAA Calculator', desc: 'Income-based premium surcharges.' },
+  { href: '/medicare-eligibility-calculator', icon: 'fa-calendar-check', title: 'Eligibility Calculator', desc: 'When you qualify &amp; your dates.' },
+];
+const reading = [
+  { href: '/blog/extra-help-explained', icon: 'fa-hand-holding-heart', cat: 'Extra Help', title: 'Extra Help Explained', desc: 'Who qualifies and how much it saves.' },
+  { href: '/blog/the-2000-drug-cap-explained', icon: 'fa-piggy-bank', cat: 'Part D costs', title: 'The $2,000 Part D Cap', desc: 'Your new yearly out-of-pocket limit.' },
+  { href: '/blog/medicare-savings-programs', icon: 'fa-landmark', cat: 'Savings programs', title: 'Medicare Savings Programs', desc: 'State help paying your Medicare costs.' },
+  { href: '/blog/medicare-35-dollar-insulin-cap', icon: 'fa-syringe', cat: 'Insulin', title: 'The $35 Insulin Cap', desc: 'What you pay for covered insulin now.' },
+  { href: '/blog/medicaid-income-limits', icon: 'fa-scale-balanced', cat: 'Medicaid', title: 'Medicaid Income Limits', desc: 'Utah eligibility thresholds explained.' },
+  { href: '/blog/what-is-step-therapy', icon: 'fa-stairs', cat: 'Coverage rules', title: 'What Is Step Therapy?', desc: 'Why plans ask you to try a drug first.' },
+];
+const docs = [
+  'Medicare card (red, white &amp; blue)',
+  'Prescription drug plan (Part&nbsp;D) card',
+  'Social Security award or benefit letter',
+  'Proof of income (Social Security, pension, wages)',
+  'Most recent tax return, if you file one',
+  'Complete medication list with dosages',
+  'Preferred pharmacy name &amp; address',
+  'Bank &amp; resource information (for Extra Help and Medicaid)',
+  "Prescribing doctor's name &amp; contact info (for diagnosis verification)",
+];
+const faqs = [
+  { q: 'What is Medicare Extra Help?', a: 'Extra Help — the Part D Low-Income Subsidy (LIS) — lowers or eliminates your Part D premiums, deductible, and copays if you have limited income and resources. You apply free through Social Security at ssa.gov.' },
+  { q: 'Can I use a manufacturer copay card if I have Medicare?', a: "Usually no. Federal anti-kickback rules generally prohibit people with Medicare from using manufacturer copay coupons or savings cards. But you may still qualify for that manufacturer's <strong>Patient Assistance Program</strong>, which provides the drug free or low-cost based on income." },
+  { q: 'What are copay assistance foundations?', a: 'Nonprofits like PAN Foundation, HealthWell Foundation, Good Days, and Patient Advocate Foundation Co-Pay Relief give grants that cover out-of-pocket costs for specific diseases — and these grants <em>can</em> be used by people on Medicare.' },
+  { q: 'How do I qualify?', a: 'Most programs use income limits (often a multiple of the federal poverty level), and many require a specific diagnosis. Manufacturer programs usually require you to be uninsured or underinsured. Each program lists its own rules.' },
+  { q: 'Is it really free to apply?', a: "Yes. Every program here is free to apply for. Be cautious of anyone charging a fee to enroll you in Extra Help, a foundation grant, or a manufacturer program — that's a red flag." },
+  { q: 'Can a Medicare agent help me apply?', a: 'Yes. Bret can screen you for Extra Help and Medicaid, point you to the right disease foundation, and make sure your Part D plan covers your medications for the lowest cost — at no charge.' },
+];
+---
+
+<MainLayout title={title} description={description} canonical="/prescription-drug-assistance" pageType="Calculator">
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(webAppLd)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
+    <style is:inline>
+      .rx{
+        --rx-navy:#092B50;--rx-blue:#1261B5;--rx-bright:#2878D0;--rx-gold:#E8B94F;--rx-gold-dark:#d9a531;
+        --rx-bg:#F2F6FC;--rx-ink:#18324D;--rx-muted:#63758A;--rx-line:#d6e2f1;
+        --rx-green:#1c7a45;--rx-green-bg:#e9f6ee;--rx-green-line:#bfe3cc;
+        --rx-amber:#9a5b06;--rx-amber-bg:#fff6e5;--rx-amber-line:#f3d79b;
+        --rx-red:#b3261e;--rx-red-bg:#fdeeed;--rx-red-line:#f3c4c0;
+        --rx-shadow:0 14px 36px -22px rgba(9,43,80,.45);--rx-shadow-lg:0 28px 60px -30px rgba(9,43,80,.55);
+        --rx-r:18px;color:var(--rx-ink);
+      }
+      .rx *{box-sizing:border-box;}
+      .rx section{padding:68px 0;}
+      .rx-wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px;}
+      .rx-white{background:#fff;}.rx-tint{background:var(--rx-bg);}
+      .rx h2.rx-h2{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--rx-navy);margin:0 0 10px;letter-spacing:-.02em;}
+      .rx-sub{font-size:1.1rem;color:var(--rx-muted);margin:0 0 30px;max-width:64ch;line-height:1.6;}
+      .rx-head-center{text-align:center;}.rx-head-center .rx-sub{margin-left:auto;margin-right:auto;}
+      .rx-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rx-blue);margin-bottom:10px;}
+      .rx-eyebrow::before{content:"";width:26px;height:2px;background:var(--rx-gold);}
+      .rx a:focus-visible,.rx button:focus-visible,.rx summary:focus-visible,.rx input:focus-visible,.rx select:focus-visible{outline:3px solid var(--rx-gold);outline-offset:2px;}
+      .rx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+      /* ---------- Hero ---------- */
+      .rx section.rx-hero{position:relative;overflow:hidden;padding:54px 0 76px;color:#fff;
+        background:radial-gradient(900px 420px at 88% -10%,rgba(40,120,208,.55),transparent 65%),linear-gradient(135deg,#092B50 0%,#0d3f78 55%,#1261B5 100%);}
+      .rx-hero::before,.rx-hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;}
+      .rx-hero::before{width:420px;height:420px;right:-140px;bottom:-200px;border:60px solid rgba(255,255,255,.05);}
+      .rx-hero::after{width:180px;height:180px;left:-60px;top:40px;background:rgba(232,185,79,.08);}
+      .rx-crumb{font-size:.92rem;color:rgba(255,255,255,.75);margin-bottom:22px;position:relative;z-index:1;}
+      .rx-crumb a{color:#fff;font-weight:600;}.rx-crumb a:hover{color:var(--rx-gold);}
+      .rx-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:48px;align-items:center;}
+      .rx-hero h1{color:#fff;font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.025em;}
+      .rx-hero h1 span{color:var(--rx-gold);}
+      .rx-hero-lead{font-size:clamp(1.15rem,1.8vw,1.4rem);font-weight:600;color:#fff;margin:0 0 12px;line-height:1.4;}
+      .rx-hero-text{font-size:1.05rem;color:rgba(255,255,255,.86);margin:0 0 26px;max-width:58ch;line-height:1.65;}
+      .rx-search{display:flex;gap:10px;background:#fff;border-radius:16px;padding:8px;box-shadow:var(--rx-shadow-lg);}
+      .rx-search-field{position:relative;flex:1;min-width:0;}
+      .rx-search-field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--rx-muted);font-size:1.05rem;pointer-events:none;}
+      .rx-search input{width:100%;height:56px;border:2px solid transparent;border-radius:11px;padding:0 14px 0 46px;font:inherit;font-size:1.08rem;color:var(--rx-ink);background:transparent;}
+      .rx-search input::placeholder{color:#7b8a9c;}
+      .rx-search input:focus{outline:none;border-color:var(--rx-bright);}
+      .rx-search button{flex:none;height:56px;padding:0 26px;border:0;border-radius:11px;background:var(--rx-gold);color:var(--rx-navy);font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:background .2s;}
+      .rx-search button:hover{background:var(--rx-gold-dark);}
+      .rx-try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;}
+      .rx-try .rx-lbl{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+      .rx-try .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:22px;padding:7px 15px;font:inherit;font-size:.95rem;min-height:38px;cursor:pointer;transition:background .2s,color .2s;}
+      .rx-try .chip:hover{background:#fff;color:var(--rx-navy);}
+      .rx-benefits{display:grid;gap:14px;}
+      .rx-benefit{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:var(--rx-r);padding:20px 22px;backdrop-filter:blur(4px);}
+      .rx-benefit .rx-ico{flex:none;width:50px;height:50px;border-radius:14px;background:var(--rx-gold);color:var(--rx-navy);display:grid;place-items:center;font-size:1.25rem;}
+      .rx-benefit h2{font-size:1.1rem;color:#fff;margin:0 0 4px;letter-spacing:0;}
+      .rx-benefit p{margin:0;font-size:.97rem;color:rgba(255,255,255,.84);line-height:1.5;}
+
+      /* ---------- Finder ---------- */
+      .rx-notice{display:flex;gap:14px;align-items:flex-start;background:var(--rx-amber-bg);border:1px solid var(--rx-amber-line);border-left:5px solid var(--rx-gold);border-radius:14px;padding:18px 20px;margin-bottom:26px;}
+      .rx-notice i{color:var(--rx-amber);font-size:1.3rem;margin-top:2px;flex:none;}
+      .rx-notice p{margin:0;font-size:1rem;line-height:1.6;color:var(--rx-ink);}
+      .rx-filter-panel{background:var(--rx-bg);border:1px solid var(--rx-line);border-radius:var(--rx-r);padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px 28px;align-items:end;}
+      .rx-flabel{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:700;color:var(--rx-navy);margin-bottom:10px;}
+      .rx-flabel i{color:var(--rx-blue);}
+      .rx-chips{display:flex;flex-wrap:wrap;gap:8px;}
+      .rx-chip{border:1.5px solid var(--rx-line);background:#fff;color:var(--rx-ink);border-radius:999px;padding:9px 17px;font:inherit;font-size:.96rem;font-weight:600;min-height:44px;cursor:pointer;transition:all .18s;}
+      .rx-chip:hover{border-color:var(--rx-bright);color:var(--rx-blue);}
+      .rx-chip[aria-pressed="true"]{background:var(--rx-navy);border-color:var(--rx-navy);color:#fff;}
+      .rx select,.rx-field input{width:100%;font:inherit;font-size:1.03rem;min-height:52px;padding:12px 14px;border:1.5px solid var(--rx-line);border-radius:12px;background:#fff;color:var(--rx-ink);}
+      .rx select:focus,.rx-field input:focus{outline:none;border-color:var(--rx-bright);box-shadow:0 0 0 4px rgba(40,120,208,.16);}
+      .rx-resultbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 16px;}
+      .rx-count{margin:0;font-size:1.05rem;font-weight:700;color:var(--rx-navy);}
+      .rx-clear{border:0;background:none;color:var(--rx-blue);font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;min-height:44px;padding:6px 4px;display:inline-flex;align-items:center;gap:7px;}
+      .rx-clear:hover{color:var(--rx-navy);text-decoration:underline;}
+      .rx-clear[hidden]{display:none;}
+      .rx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+      .rx-prog{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rx-line);border-radius:var(--rx-r);padding:24px;box-shadow:var(--rx-shadow);transition:transform .18s,box-shadow .18s,border-color .18s;}
+      .rx-prog:hover{transform:translateY(-3px);box-shadow:var(--rx-shadow-lg);border-color:#b9cfea;}
+      .rx-prog-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+      .rx-prog h3{font-size:1.28rem;color:var(--rx-navy);margin:0 0 8px;line-height:1.25;letter-spacing:-.01em;}
+      .rx-prog .rx-tagline{font-size:1.02rem;color:var(--rx-ink);margin:0 0 12px;line-height:1.55;}
+      .rx-prog .rx-elig{font-size:.95rem;color:var(--rx-muted);margin:0 0 18px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+      .rx-prog .rx-elig strong{color:var(--rx-ink);}
+      .rx-prog .view{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px;border-radius:12px;border:1.5px solid var(--rx-blue);background:#fff;color:var(--rx-blue);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:all .18s;}
+      .rx-prog .view:hover{background:var(--rx-blue);color:#fff;}
+      .rx-prog.rx-record{grid-column:1/-1;border-left:6px solid var(--rx-green);}
+      .rx-prog.rx-record .view{background:var(--rx-blue);color:#fff;}
+      .rx-prog.rx-record .view:hover{background:var(--rx-navy);border-color:var(--rx-navy);}
+      .rx-pill{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap;border:1px solid transparent;}
+      .rx-pill .rx-dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none;}
+      .rx-pill.b-green{background:var(--rx-green-bg);color:var(--rx-green);border-color:var(--rx-green-line);}
+      .rx-pill.b-amber{background:var(--rx-amber-bg);color:var(--rx-amber);border-color:var(--rx-amber-line);}
+      .rx-pill.b-red{background:var(--rx-red-bg);color:var(--rx-red);border-color:var(--rx-red-line);}
+      .rx-pill.b-blue{background:#e8f1fc;color:var(--rx-blue);border-color:#c5dbf5;}
+      .rx-pill.b-navy{background:#e6ecf4;color:var(--rx-navy);border-color:#c9d6e6;}
+      .rx-pill.b-gold{background:#fbf2dc;color:#7a5a0a;border-color:#edd9a3;}
+      .rx-empty{grid-column:1/-1;text-align:center;background:var(--rx-bg);border:2px dashed var(--rx-line);border-radius:var(--rx-r);padding:44px 24px;}
+      .rx-empty i{font-size:2rem;color:var(--rx-bright);display:block;margin-bottom:12px;}
+      .rx-empty h3{font-size:1.3rem;color:var(--rx-navy);margin:0 0 6px;}
+      .rx-empty p{margin:0 0 16px;color:var(--rx-muted);font-size:1.02rem;}
+      .rx-empty a{font-weight:700;}
+      .rx-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 24px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .15s;}
+      .rx-btn-blue{background:var(--rx-blue);color:#fff;}.rx-btn-blue:hover{background:var(--rx-navy);color:#fff;}
+      .rx-btn-soft{background:#e8f1fc;color:var(--rx-blue);border:1px solid #c5dbf5;}.rx-btn-soft:hover{background:#d8e7f9;color:var(--rx-navy);}
+      .rx-btn-gold{background:var(--rx-gold);color:var(--rx-navy);}.rx-btn-gold:hover{background:var(--rx-gold-dark);color:var(--rx-navy);}
+      .rx-btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.5);}.rx-btn-ghost:hover{background:#fff;color:var(--rx-navy);}
+      .rx-disclaimer{margin:28px 0 0;display:flex;gap:12px;background:var(--rx-bg);border:1px solid var(--rx-line);border-radius:14px;padding:18px 20px;font-size:.95rem;color:var(--rx-muted);line-height:1.6;}
+      .rx-disclaimer i{color:var(--rx-blue);margin-top:3px;flex:none;}
+
+      /* ---------- Eligibility ---------- */
+      .rx-panel{background:#fff;border:1px solid var(--rx-line);border-radius:22px;box-shadow:var(--rx-shadow-lg);padding:36px;}
+      .rx-elig-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start;}
+      .rx-elig-aside ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px;}
+      .rx-elig-aside li{display:flex;gap:12px;font-size:1.02rem;color:var(--rx-ink);line-height:1.5;}
+      .rx-elig-aside li i{color:var(--rx-green);margin-top:4px;}
+      .rx-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+      .rx-form .rx-btn{grid-column:1/-1;width:100%;min-height:58px;font-size:1.1rem;margin-top:4px;}
+      .rx-result{display:none;margin-top:26px;border-top:1px solid var(--rx-line);padding-top:24px;}
+      .rx-result.show{display:block;}
+      .rx-result-head{font-weight:700;font-size:1.08rem;color:var(--rx-navy);margin-bottom:14px;}
+      .rx-est-row{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--rx-line);border-radius:14px;margin-bottom:10px;background:#fff;}
+      .rx-est-row.yes{border-left:5px solid var(--rx-green);}.rx-est-row.maybe{border-left:5px solid var(--rx-gold);}.rx-est-row.no{border-left:5px solid #b6c2d0;}
+      .rx-est-row .ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1rem;}
+      .rx-est-row .ico.yes{background:var(--rx-green-bg);color:var(--rx-green);}
+      .rx-est-row .ico.maybe{background:var(--rx-amber-bg);color:var(--rx-amber);}
+      .rx-est-row .ico.no{background:#edf1f6;color:var(--rx-muted);}
+      .rx-est-row h4{margin:0 0 4px;font-size:1.06rem;color:var(--rx-navy);display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+      .rx-est-row p{margin:0;font-size:.98rem;color:var(--rx-ink);line-height:1.55;}
+      .rx-note{margin-top:16px;background:var(--rx-bg);border:1px solid var(--rx-line);border-radius:12px;padding:15px 17px;font-size:.93rem;color:var(--rx-muted);line-height:1.6;}
+      .rx-note i{color:var(--rx-blue);}
+      .rx-est-cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;}
+
+      /* ---------- How it works ---------- */
+      .rx-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:rxstep;margin-bottom:38px;}
+      .rx-step{position:relative;background:var(--rx-bg);border:1px solid var(--rx-line);border-radius:var(--rx-r);padding:34px 26px 26px;text-align:center;}
+      .rx-step .rx-num{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--rx-navy);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;}
+      .rx-step .rx-ico{width:74px;height:74px;border-radius:50%;margin:0 auto 16px;background:#fff;border:1px solid var(--rx-line);display:grid;place-items:center;font-size:1.7rem;color:var(--rx-blue);box-shadow:var(--rx-shadow);}
+      .rx-step h3{font-size:1.25rem;color:var(--rx-navy);margin:0 0 8px;}
+      .rx-step p{margin:0;color:var(--rx-ink);font-size:1rem;line-height:1.6;}
+      .rx h3.rx-h3{font-size:1.3rem;color:var(--rx-navy);margin:0 0 16px;}
+      .rx-edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+      .rx-edu-item{display:flex;gap:14px;border:1px solid var(--rx-line);border-radius:16px;padding:20px 22px;background:#fff;}
+      .rx-edu-item:last-child{grid-column:1/-1;}
+      .rx-edu-item .rx-ico{flex:none;width:44px;height:44px;border-radius:12px;background:#e8f1fc;color:var(--rx-blue);display:grid;place-items:center;font-size:1.1rem;}
+      .rx-edu-item h4{margin:0 0 5px;font-size:1.08rem;color:var(--rx-navy);}
+      .rx-edu-item p{margin:0;color:var(--rx-ink);font-size:.99rem;line-height:1.6;}
+
+      /* ---------- Fund status ---------- */
+      .rx-funds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+      .rx-fund{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--rx-line);border-radius:16px;padding:20px 22px;box-shadow:var(--rx-shadow);}
+      .rx-fund h3{font-size:1.12rem;margin:0 0 4px;color:var(--rx-navy);}
+      .rx-fund h3 a{color:inherit;}.rx-fund h3 a:hover{color:var(--rx-blue);text-decoration:underline;}
+      .rx-fund .rx-fund-conds{margin:0 0 8px;font-size:.92rem;color:var(--rx-muted);line-height:1.5;}
+      .rx-fund .rx-fund-more{border:0;background:none;padding:0;color:var(--rx-blue);font:inherit;font-size:.98rem;font-weight:700;cursor:pointer;min-height:44px;}
+      .rx-fund .rx-fund-more:hover{text-decoration:underline;}
+      .rx-fund-note{margin:22px 0 0;display:flex;gap:12px;background:#fff;border:1px solid var(--rx-line);border-radius:14px;padding:16px 20px;font-size:.96rem;color:var(--rx-ink);line-height:1.6;}
+      .rx-fund-note i{color:var(--rx-amber);margin-top:3px;flex:none;}
+
+      /* ---------- Documents ---------- */
+      .rx-docs{max-width:860px;margin:0 auto;border:1px solid var(--rx-line);border-radius:22px;overflow:hidden;box-shadow:var(--rx-shadow-lg);background:#fff;}
+      .rx-docs-top{padding:26px 30px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;}
+      .rx-docs-top .rx-progress-label{font-size:1.35rem;font-weight:700;color:var(--rx-navy);margin:0;}
+      .rx-docs-top .rx-progress-label span{color:var(--rx-blue);}
+      .rx-bar{flex-basis:100%;height:10px;border-radius:999px;background:#e6edf6;overflow:hidden;}
+      .rx-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rx-blue),var(--rx-bright));border-radius:999px;transition:width .25s;}
+      .rx-checklist{list-style:none;margin:0;padding:0;background:var(--rx-bg);}
+      .rx-checklist li{border-top:1px solid var(--rx-line);}
+      .rx-checklist label{display:flex;align-items:center;gap:16px;padding:17px 30px;font-size:1.06rem;color:var(--rx-ink);cursor:pointer;line-height:1.45;}
+      .rx-checklist label:hover{background:#e9f0fa;}
+      .rx-checklist input{flex:none;width:26px;height:26px;accent-color:var(--rx-blue);cursor:pointer;margin:0;}
+      .rx-checklist input:checked + span{color:var(--rx-muted);text-decoration:line-through;}
+      .rx-docs-foot{padding:22px 30px;border-top:1px solid var(--rx-line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+      .rx-docs-foot p{margin:0;font-size:.93rem;color:var(--rx-muted);}
+      .rx-print-head{display:none;}
+
+      /* ---------- Tools / reading ---------- */
+      .rx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;}
+      .rx-cards.rx-cards-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+      .rx a.rx-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rx-line);border-radius:var(--rx-r);padding:24px;color:var(--rx-ink);box-shadow:var(--rx-shadow);transition:transform .18s,box-shadow .18s,border-color .18s;}
+      .rx a.rx-card:hover{transform:translateY(-4px);box-shadow:var(--rx-shadow-lg);border-color:var(--rx-bright);}
+      .rx-card .rx-ico{width:52px;height:52px;border-radius:14px;background:#e8f1fc;color:var(--rx-blue);display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px;}
+      .rx-card .rx-cat{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rx-blue);margin-bottom:6px;}
+      .rx-card h3{font-size:1.14rem;color:var(--rx-navy);margin:0 0 6px;line-height:1.3;}
+      .rx-card p{margin:0 0 16px;font-size:.98rem;color:var(--rx-muted);line-height:1.5;}
+      .rx-card .rx-go{margin-top:auto;font-weight:700;font-size:.97rem;color:var(--rx-blue);display:inline-flex;align-items:center;gap:8px;}
+
+      /* ---------- Directory ---------- */
+      .rx-dir-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px;}
+      .rx-dir-search{position:relative;flex:1 1 320px;max-width:520px;}
+      .rx-dir-search i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--rx-muted);pointer-events:none;}
+      .rx-dir-search input{width:100%;min-height:52px;font:inherit;font-size:1.03rem;padding:12px 14px 12px 44px;border:1.5px solid var(--rx-line);border-radius:12px;background:#fff;color:var(--rx-ink);}
+      .rx-dir-search input:focus{outline:none;border-color:var(--rx-bright);box-shadow:0 0 0 4px rgba(40,120,208,.16);}
+      .rx-dir-status{margin:0;font-size:.97rem;color:var(--rx-muted);font-weight:600;}
+      .rx-acc{border:1px solid var(--rx-line);border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden;}
+      .rx-acc[hidden]{display:none;}
+      .rx-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 24px;min-height:64px;}
+      .rx-acc summary::-webkit-details-marker{display:none;}
+      .rx-acc summary:hover{background:var(--rx-bg);}
+      .rx-acc summary h3{margin:0;font-size:1.18rem;color:var(--rx-navy);}
+      .rx-acc .rx-acc-meta{display:flex;align-items:center;gap:14px;flex:none;}
+      .rx-acc .rx-acc-count{font-size:.88rem;font-weight:700;color:var(--rx-blue);background:#e8f1fc;border-radius:999px;padding:5px 12px;white-space:nowrap;}
+      .rx-chev{flex:none;width:34px;height:34px;border-radius:50%;background:var(--rx-bg);color:var(--rx-blue);display:grid;place-items:center;transition:transform .2s;}
+      details[open] > summary .rx-chev{transform:rotate(180deg);}
+      .rx-acc-body{padding:4px 24px 22px;border-top:1px solid var(--rx-line);}
+      .rx-meds{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+      .rx-meds li[hidden]{display:none;}
+      .rx-meds a{display:block;height:100%;padding:13px 16px;border:1px solid var(--rx-line);border-radius:12px;background:#fff;color:var(--rx-navy);font-weight:700;font-size:1.02rem;line-height:1.35;transition:all .16s;}
+      .rx-meds a span{display:block;font-weight:400;font-size:.9rem;color:var(--rx-muted);margin-top:2px;}
+      .rx-meds a:hover{border-color:var(--rx-bright);background:#f4f8fd;color:var(--rx-blue);}
+
+      /* ---------- CTA ---------- */
+      .rx section.rx-cta{position:relative;overflow:hidden;color:#fff;text-align:center;padding:72px 0;
+        background:radial-gradient(700px 320px at 12% 120%,rgba(232,185,79,.18),transparent 70%),linear-gradient(135deg,#092B50 0%,#0e4688 60%,#1261B5 100%);}
+      .rx-cta h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.6rem);margin:0 0 12px;}
+      .rx-cta p{font-size:1.15rem;color:rgba(255,255,255,.9);max-width:62ch;margin:0 auto 28px;line-height:1.6;}
+      .rx-cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+      .rx-cta-row .rx-btn{min-height:58px;padding:15px 28px;font-size:1.1rem;}
+
+      /* ---------- FAQ ---------- */
+      .rx-faq{max-width:880px;margin:0 auto;}
+      .rx-faq details{background:#fff;border:1px solid var(--rx-line);border-radius:16px;margin-bottom:12px;overflow:hidden;}
+      .rx-faq summary{list-style:none;cursor:pointer;padding:21px 24px;font-weight:700;font-size:1.12rem;color:var(--rx-navy);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;line-height:1.35;}
+      .rx-faq summary::-webkit-details-marker{display:none;}
+      .rx-faq summary:hover{background:var(--rx-bg);}
+      .rx-faq .rx-faq-a{padding:0 24px 22px;color:var(--rx-ink);font-size:1.04rem;line-height:1.65;}
+
+      /* ---------- Modal ---------- */
+      .rx-modal{position:fixed;inset:0;z-index:2000;display:none;align-items:flex-start;justify-content:center;padding:7vh 18px 18px;}
+      .rx-modal.open{display:flex;}
+      .rx-modal-bg{position:absolute;inset:0;background:rgba(9,43,80,.6);backdrop-filter:blur(3px);}
+      .rx-modal-panel{position:relative;width:100%;max-width:640px;max-height:86vh;overflow-y:auto;background:#fff;border-radius:22px;box-shadow:var(--rx-shadow-lg);padding:32px;animation:rxpop .18s ease-out;}
+      @keyframes rxpop{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:none;}}
+      .rx-modal-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--rx-bg);color:var(--rx-navy);font-size:1.5rem;line-height:1;cursor:pointer;}
+      .rx-modal-close:hover{background:#dfe8f4;}
+      .rx-modal-panel h2{margin:0 0 10px;color:var(--rx-navy);font-size:1.6rem;padding-right:50px;line-height:1.2;}
+      .rx-modal-panel .m-sub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+      .rx-modal-panel .m-typical{background:var(--rx-green-bg);border:1px solid var(--rx-green-line);border-radius:14px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;}
+      .rx-modal-panel .m-typical i{color:var(--rx-green);font-size:1.15rem;margin-top:3px;flex:none;}
+      .rx-modal-panel .m-typical span{color:var(--rx-ink);font-weight:600;font-size:1.02rem;line-height:1.5;}
+      .rx-modal-panel .m-sec{margin-top:20px;}
+      .rx-modal-panel .m-sec h4{margin:0 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--rx-blue);}
+      .rx-modal-panel .m-sec p{margin:0;color:var(--rx-ink);font-size:1.02rem;line-height:1.6;}
+      .rx-modal-panel .m-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;}
+
+      /* ---------- Responsive ---------- */
+      @media(max-width:1000px){
+        .rx-hero-grid,.rx-elig-grid{grid-template-columns:1fr;gap:32px;}
+        .rx-benefits{grid-template-columns:repeat(3,minmax(0,1fr));}
+        .rx-benefit{flex-direction:column;gap:12px;}
+        .rx-filter-panel{grid-template-columns:1fr;}
+        .rx-cards.rx-cards-3{grid-template-columns:repeat(2,minmax(0,1fr));}
+        .rx-meds,.rx-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      }
+      @media(max-width:760px){
+        .rx section{padding:48px 0;}
+        .rx section.rx-hero{padding:34px 0 52px;}
+        .rx-wrap{padding:0 18px;}
+        .rx-benefits,.rx-grid,.rx-steps,.rx-edu,.rx-funds,.rx-form{grid-template-columns:1fr;}
+        .rx-steps{gap:34px;}
+        .rx-search{flex-direction:column;padding:10px;}
+        .rx-search button{width:100%;justify-content:center;}
+        .rx-benefit{flex-direction:row;}
+        .rx-panel{padding:24px 20px;}
+        .rx-fund{flex-direction:column;align-items:flex-start;}
+        .rx-docs-top,.rx-docs-foot{padding-left:20px;padding-right:20px;}
+        .rx-checklist label{padding:16px 20px;}
+        .rx-docs-foot .rx-btn{width:100%;}
+        .rx-cta-row .rx-btn{width:100%;}
+        .rx-est-cta .rx-btn{width:100%;}
+        .rx-modal-panel{padding:26px 20px;}
+        .rx-modal-panel .m-actions .rx-btn{width:100%;}
+        .rx-acc summary{padding:16px 18px;}.rx-acc-body{padding:4px 18px 18px;}
+      }
+      @media(max-width:560px){
+        .rx-cards.rx-cards-3,.rx-meds{grid-template-columns:1fr;}
+        .rx-acc .rx-acc-count{display:none;}
+      }
+      @media(prefers-reduced-motion:reduce){.rx *,.rx *::before,.rx *::after{transition:none !important;animation:none !important;}}
+
+      /* ---------- Print: only the document checklist ---------- */
+      @media print{
+        body > *:not(main){display:none !important;}
+        main > *:not(.rx){display:none !important;}
+        .rx > *:not(.rx-docs-sec){display:none !important;}
+        .rx section.rx-docs-sec{padding:0;background:#fff;}
+        .rx-docs-sec .rx-head-center,.rx .no-print{display:none !important;}
+        .rx-docs{box-shadow:none;border:0;max-width:none;}
+        .rx-print-head{display:block;padding:0 0 12px;}
+        .rx-print-head h3{margin:0;color:#092B50;font-size:1.3rem;}
+        .rx-print-head p{margin:4px 0 0;color:#444;font-size:.9rem;}
+        .rx-checklist{background:#fff;}
+        .rx-checklist label{padding:11px 0;}
+        .rx-checklist input:checked + span{text-decoration:none;color:#000;}
+      }
+    </style>
+  </Fragment>
+
+  <div class="rx">
+    <!-- ================= HERO ================= -->
+    <section class="rx-hero">
+      <div class="rx-wrap">
+        <nav class="rx-crumb" aria-label="Breadcrumb"><a href="/">Home</a> &nbsp;&rsaquo;&nbsp; <a href="/tools">Tools</a> &nbsp;&rsaquo;&nbsp; <span aria-current="page">Prescription Drug Assistance</span></nav>
+        <div class="rx-hero-grid">
+          <div>
+            <h1>Prescription Drug <span>Assistance</span></h1>
+            <p class="rx-hero-lead">Find programs that may help lower the cost of your medications.</p>
+            <p class="rx-hero-text">Search a medication to find grants, foundations, and programs that may lower your costs &mdash; manufacturer patient assistance, nonprofit copay foundations, and Medicare Extra Help.</p>
+            <div class="rx-search" role="search">
+              <div class="rx-search-field">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <label for="drug-search" class="rx-sr">Search by medication or assistance program</label>
+                <input type="text" id="drug-search" list="drug-names" autocomplete="off" placeholder="Search by medication — e.g. Eliquis, Ozempic, Humira" />
+                <datalist id="drug-names"></datalist>
+              </div>
+              <button type="button" id="rx-search-btn"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
+            </div>
+            <div class="rx-try">
+              <span class="rx-lbl">Try:</span>
+              <button type="button" class="chip">Eliquis</button>
+              <button type="button" class="chip">Ozempic</button>
+              <button type="button" class="chip">Jardiance</button>
+              <button type="button" class="chip">Humira</button>
+              <button type="button" class="chip">Farxiga</button>
+              <button type="button" class="chip">Repatha</button>
+              <button type="button" class="chip">Xtandi</button>
+            </div>
+          </div>
+          <div class="rx-benefits">
+            <div class="rx-benefit">
+              <div class="rx-ico"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></div>
+              <div><h2>Patient Assistance Programs</h2><p>Drug makers provide their medication free or low-cost to people who qualify by income.</p></div>
+            </div>
+            <div class="rx-benefit">
+              <div class="rx-ico"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></div>
+              <div><h2>Copay Assistance</h2><p>Nonprofit foundation grants for specific diseases &mdash; these can be used with Medicare.</p></div>
+            </div>
+            <div class="rx-benefit">
+              <div class="rx-ico"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></div>
+              <div><h2>Medicare Extra Help</h2><p>A federal program that lowers or eliminates Part&nbsp;D premiums, deductibles, and copays.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINDER ================= -->
+    <section class="rx-white" id="rx-finder">
+      <div class="rx-wrap">
+        <span class="rx-eyebrow">Assistance finder</span>
+        <h2 class="rx-h2">Find Prescription Assistance Programs</h2>
+        <p class="rx-sub">Explore available programs that may help eligible patients with prescription medication costs.</p>
+
+        <div class="rx-notice">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <p><strong>On Medicare?</strong> You generally <strong>cannot use manufacturer copay coupons or savings cards</strong> — federal anti-kickback rules block them. But manufacturer <strong>Patient Assistance Programs</strong> (free drug by income) and nonprofit <strong>foundation grants</strong> still can help. This finder focuses on the programs that work <em>with</em> Medicare.</p>
+        </div>
+
+        <div class="rx-filter-panel">
+          <div>
+            <span class="rx-flabel" id="rx-type-label"><i class="fa-solid fa-filter" aria-hidden="true"></i> Type of help</span>
+            <div class="rx-chips" id="type-filter" role="group" aria-labelledby="rx-type-label">
+              <button type="button" class="rx-chip" data-type="all" aria-pressed="true">All program types</button>
+              <button type="button" class="rx-chip" data-type="government" aria-pressed="false">Government programs</button>
+              <button type="button" class="rx-chip" data-type="foundation" aria-pressed="false">Nonprofit copay grants</button>
+              <button type="button" class="rx-chip" data-type="manufacturer" aria-pressed="false">Manufacturer programs</button>
+              <button type="button" class="rx-chip" data-type="database" aria-pressed="false">Discount &amp; search tools</button>
+            </div>
+          </div>
+          <div>
+            <label class="rx-flabel" for="cond-filter"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> Condition (optional)</label>
+            <select id="cond-filter">
+              <option value="all">Any condition</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rx-resultbar" id="rx-results">
+          <p class="rx-count" id="ce-count" role="status"></p>
+          <button type="button" class="rx-clear" id="rx-clear" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Clear filters</button>
+        </div>
+        <div class="rx-grid" id="ce-grid" aria-live="polite"></div>
+
+        <p class="rx-disclaimer">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span>This finder is an <strong>educational starting point, not an application or eligibility decision</strong>. Program names, eligibility rules, funding, and contact details change often, and disease funds open and close based on availability. Always confirm directly with each program. Every legitimate program here is <strong>free to apply for</strong> — never pay a fee to enroll.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= ELIGIBILITY ================= -->
+    <section class="rx-tint" id="rx-eligibility">
+      <div class="rx-wrap">
+        <div class="rx-panel">
+          <div class="rx-elig-grid">
+            <div class="rx-elig-aside">
+              <span class="rx-eyebrow">Quick eligibility estimator</span>
+              <h2 class="rx-h2">Check Your Potential Eligibility</h2>
+              <p class="rx-sub" style="margin-bottom:0">Answer a few quick questions for a rough idea of which kinds of help you may qualify for. Nothing is saved or submitted.</p>
+              <ul>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Screens for Medicare Extra Help and Medicare Savings Programs</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Flags manufacturer patient assistance and foundation grants</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> An estimate only &mdash; each program makes its own decision</li>
+              </ul>
+            </div>
+            <div>
+              <div class="rx-form">
+                <div class="rx-field">
+                  <label class="rx-flabel" for="est-status"><i class="fa-solid fa-user-group" aria-hidden="true"></i> Marital status</label>
+                  <select id="est-status">
+                    <option value="single">Single</option>
+                    <option value="married">Married</option>
+                  </select>
+                </div>
+                <div class="rx-field">
+                  <label class="rx-flabel" for="est-house"><i class="fa-solid fa-house-user" aria-hidden="true"></i> People in household</label>
+                  <select id="est-house">
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                    <option>5</option><option>6</option><option>7</option><option>8</option>
+                  </select>
+                </div>
+                <div class="rx-field">
+                  <label class="rx-flabel" for="est-income"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i> Annual household income</label>
+                  <input type="text" inputmode="numeric" id="est-income" placeholder="e.g. 28,000" aria-describedby="est-result" />
+                </div>
+                <div class="rx-field">
+                  <label class="rx-flabel" for="est-cost"><i class="fa-solid fa-pills" aria-hidden="true"></i> Your monthly drug cost</label>
+                  <select id="est-cost">
+                    <option value="0">Not sure</option>
+                    <option value="100">Under $100</option>
+                    <option value="300">$100–300</option>
+                    <option value="600">$300–600</option>
+                    <option value="1000">$600–1,000</option>
+                    <option value="1500">Over $1,000</option>
+                  </select>
+                </div>
+                <button type="button" id="est-go" class="rx-btn rx-btn-blue"><i class="fa-solid fa-magnifying-glass-dollar" aria-hidden="true"></i> Check My Eligibility</button>
+              </div>
+              <div id="est-result" class="rx-result" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="rx-white">
+      <div class="rx-wrap">
+        <div class="rx-head-center">
+          <span class="rx-eyebrow">How it works</span>
+          <h2 class="rx-h2">How Prescription Drug Assistance Works</h2>
+          <p class="rx-sub">Three steps from search to application &mdash; then the details that matter when you are on Medicare.</p>
+        </div>
+        <div class="rx-steps">
+          <div class="rx-step">
+            <span class="rx-num">Step 1</span>
+            <div class="rx-ico"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+            <h3>Find Available Programs</h3>
+            <p>Search a medication or browse by type to see government programs, nonprofit foundations, manufacturer assistance, and discount tools.</p>
+          </div>
+          <div class="rx-step">
+            <span class="rx-num">Step 2</span>
+            <div class="rx-ico"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div>
+            <h3>Review Eligibility</h3>
+            <p>Every program sets its own rules &mdash; usually income limits, and often a specific diagnosis. Read them carefully before you apply.</p>
+          </div>
+          <div class="rx-step">
+            <span class="rx-num">Step 3</span>
+            <div class="rx-ico"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+            <h3>Apply for Assistance</h3>
+            <p>Apply directly with the program. You may need to send proof of income and other documents, and it is always free to apply.</p>
+          </div>
+        </div>
+
+        <h3 class="rx-h3">How Drug Assistance Works on Medicare</h3>
+        <div class="rx-edu">
+          <div class="rx-edu-item"><div class="rx-ico"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></div><div><h4>Medicare Extra Help (Low-Income Subsidy)</h4><p>A federal program that lowers or eliminates Part&nbsp;D premiums, deductibles, and copays. Apply free through Social Security — many people who qualify never sign up.</p></div></div>
+          <div class="rx-edu-item"><div class="rx-ico"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></div><div><h4>Nonprofit copay grant foundations</h4><p>Charities like the PAN Foundation and HealthWell give grants for out-of-pocket drug costs for specific diseases. Unlike copay coupons, <strong>these can be used with Medicare</strong>.</p></div></div>
+          <div class="rx-edu-item"><div class="rx-ico"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></div><div><h4>Manufacturer patient assistance programs</h4><p>Drug makers provide their medication free or low-cost to people who qualify by income. These are different from copay cards and often <em>do</em> serve Medicare beneficiaries.</p></div></div>
+          <div class="rx-edu-item"><div class="rx-ico"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div><div><h4>Why copay cards usually don't work on Medicare</h4><p>Federal anti-kickback law generally blocks people with Medicare from using manufacturer copay coupons — so foundations and patient assistance programs are the routes that apply to you.</p></div></div>
+          <div class="rx-edu-item"><div class="rx-ico"><i class="fa-solid fa-piggy-bank" aria-hidden="true"></i></div><div><h4>The $2,000 Part D cap</h4><p>Since 2025, what you pay out of pocket for covered drugs is capped at $2,000 a year, and you can spread it over the year with the Medicare Prescription Payment Plan.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FUND STATUS ================= -->
+    <section class="rx-tint">
+      <div class="rx-wrap">
+        <span class="rx-eyebrow">Funding dashboard</span>
+        <h2 class="rx-h2">Foundation Funding Status</h2>
+        <p class="rx-sub">Review the latest available funding information before applying.</p>
+        <div id="fund-status" class="rx-funds"></div>
+        <p class="rx-fund-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Fund availability changes frequently and varies by diagnosis. These are general indicators only — always verify directly with the foundation before applying.</span></p>
+      </div>
+    </section>
+
+    <!-- ================= DOCUMENTS ================= -->
+    <section class="rx-white rx-docs-sec">
+      <div class="rx-wrap">
+        <div class="rx-head-center">
+          <span class="rx-eyebrow">Application checklist</span>
+          <h2 class="rx-h2">Documents You May Need to Apply</h2>
+          <p class="rx-sub">Having these documents ready may make the application process easier.</p>
+        </div>
+        <div class="rx-docs" id="print-area">
+          <div class="rx-print-head">
+            <h3>Prescription Drug Assistance — Document Checklist</h3>
+            <p>AltaMedicare.com &middot; Bret Swope, licensed Utah Medicare agent &middot; (435) 292-5548</p>
+          </div>
+          <div class="rx-docs-top no-print">
+            <p class="rx-progress-label" id="rx-doc-progress" role="status">Checklist <span>0 of {docs.length}</span></p>
+            <button type="button" class="rx-btn rx-btn-soft" id="rx-doc-reset" style="min-height:46px;padding:10px 18px;font-size:.98rem">Uncheck all</button>
+            <div class="rx-bar" aria-hidden="true"><i id="rx-doc-bar"></i></div>
+          </div>
+          <ul class="rx-checklist">
+            {docs.map((d, i) => (
+              <li><label for={`rx-doc-${i}`}><input type="checkbox" id={`rx-doc-${i}`} /><span set:html={d} /></label></li>
+            ))}
+          </ul>
+          <div class="rx-docs-foot no-print">
+            <p>Your ticks stay on this device and are cleared when you leave the page.</p>
+            <button type="button" class="rx-btn rx-btn-blue" id="print-btn"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save as PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLS ================= -->
+    <section class="rx-tint">
+      <div class="rx-wrap">
+        <span class="rx-eyebrow">Calculators</span>
+        <h2 class="rx-h2">Helpful Medicare Tools</h2>
+        <p class="rx-sub">Free, private calculators to check coverage and estimate what you will pay.</p>
+        <div class="rx-cards">
+          {tools.map((t) => (
+            <a class="rx-card" href={t.href}>
+              <div class="rx-ico"><i class={`fa-solid ${t.icon}`} aria-hidden="true"></i></div>
+              <h3>{t.title}</h3>
+              <p set:html={t.desc} />
+              <span class="rx-go">Open tool <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= READING ================= -->
+    <section class="rx-white">
+      <div class="rx-wrap">
+        <span class="rx-eyebrow">Guides</span>
+        <h2 class="rx-h2">Related Medicare Reading</h2>
+        <p class="rx-sub">Plain-English guides to the programs and rules behind your drug costs.</p>
+        <div class="rx-cards rx-cards-3">
+          {reading.map((r) => (
+            <a class="rx-card" href={r.href}>
+              <div class="rx-ico"><i class={`fa-solid ${r.icon}`} aria-hidden="true"></i></div>
+              <span class="rx-cat">{r.cat}</span>
+              <h3>{r.title}</h3>
+              <p>{r.desc}</p>
+              <span class="rx-go">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DIRECTORY ================= -->
+    <section class="rx-tint" id="all-medications">
+      <div class="rx-wrap">
+        <span class="rx-eyebrow">Medication directory</span>
+        <h2 class="rx-h2">All Medication Assistance Guides</h2>
+        <p class="rx-sub" style="max-width:78ch">Every medication below has its own researched guide: the manufacturer's programs, charitable funds, what Medicare enrollees can and cannot use, and how to apply — each claim checked on its official source. {medCount} medications; one appears under each condition it treats.</p>
+        <div class="rx-dir-tools">
+          <div class="rx-dir-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label for="rx-dir-q" class="rx-sr">Filter the medication directory</label>
+            <input type="text" id="rx-dir-q" autocomplete="off" placeholder="Filter guides by medication name" />
+          </div>
+          <button type="button" class="rx-btn rx-btn-soft" id="rx-dir-toggle" aria-expanded="false" style="min-height:52px;padding:10px 20px;font-size:1rem">Expand all</button>
+          <p class="rx-dir-status" id="rx-dir-status" role="status"></p>
+        </div>
+        {groups.map((g) => (
+          <details class="rx-acc" data-group>
+            <summary>
+              <h3>{g.label}</h3>
+              <span class="rx-acc-meta">
+                <span class="rx-acc-count">{g.drugs.length} {g.drugs.length === 1 ? 'guide' : 'guides'}</span>
+                <span class="rx-chev" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+              </span>
+            </summary>
+            <div class="rx-acc-body">
+              <ul class="rx-meds">
+                {g.drugs.map((r) => (
+                  <li data-med={`${r.brandName} ${r.genericName}`.toLowerCase()}>
+                    <a href={`/${r.slug}-assistance-program`}>{r.brandName}<span>({r.genericName})</span></a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="rx-cta">
+      <div class="rx-wrap">
+        <h2>Struggling to Afford Your Medication?</h2>
+        <p>Send Bret your drug list — he'll check Extra Help, the right foundation, and which Part&nbsp;D plan covers your meds for the least. Free, no pressure.</p>
+        <div class="rx-cta-row">
+          <a class="rx-btn rx-btn-gold" href="tel:4352925548"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call (435) 292-5548</a>
+          <a class="rx-btn rx-btn-ghost" href="sms:14352925548?body=Hi%20Bret%2C%20I%20need%20help%20paying%20for%20a%20medication.%20Can%20you%20help%3F"><i class="fa-solid fa-comment-sms" aria-hidden="true"></i> Text Your Meds</a>
+          <a class="rx-btn rx-btn-ghost" href="/contact"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Free Medicare Review</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="rx-tint">
+      <div class="rx-wrap">
+        <div class="rx-head-center">
+          <span class="rx-eyebrow">Questions</span>
+          <h2 class="rx-h2">Frequently Asked Questions</h2>
+        </div>
+        <div class="rx-faq">
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q} <span class="rx-chev" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span></summary>
+              <div class="rx-faq-a" set:html={f.a} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Program details modal -->
+    <div class="rx-modal" id="prog-modal" role="dialog" aria-modal="true" aria-label="Program details">
+      <div class="rx-modal-bg" data-close></div>
+      <div class="rx-modal-panel" id="modal-panel" tabindex="-1"></div>
+    </div>
+  </div>
+
+  <script is:inline src="/medicare-figures.js"></script>
+  <script is:inline src="/drug-assistance-data.js"></script>
+  <script is:inline>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     DATA — single source of truth lives in src/data/drugAssistance.ts and is
+     published to the page by /drug-assistance-data.js. MEDICARE_FIGURES comes
+     from /medicare-figures.js and feeds the eligibility estimator below.
+     ============================================================ */
+  var DA = window.DRUG_ASSISTANCE || {};
+  var CONDITIONS = DA.CONDITIONS || [];
+  var PROGRAMS = DA.PROGRAMS || [];
+  var RECORDS = DA.RECORDS || []; // researched medication guides (record registry)
+  var CONDLABEL = {}; CONDITIONS.forEach(function(c){CONDLABEL[c.key]=c.label;});
+  var FIGURES = window.MEDICARE_FIGURES || null;
+
+  // Record precedence: a query naming a researched medication resolves to its
+  // record page — the legacy program directory is not consulted for it (its
+  // per-program drug lists can drift from what research established).
+  function recordForSearch(q){
+    if(!q) return null;
+    for(var i=0;i<RECORDS.length;i++){
+      var r=RECORDS[i], brand=r.brand.toLowerCase();
+      if(q===r.slug || q===brand || q===brand.split(" ")[0]) return r;
+    }
+    if(q.length<4) return null;
+    for(var j=0;j<RECORDS.length;j++){
+      var rr=RECORDS[j];
+      if(rr.brand.toLowerCase().indexOf(q)!==-1 || rr.slug.indexOf(q)!==-1) return rr;
+    }
+    return null;
+  }
+
+  var TYPE = {
+    government:{cls:"b-green",label:"Government program"},
+    foundation:{cls:"b-blue",label:"Nonprofit grant"},
+    manufacturer:{cls:"b-gold",label:"Manufacturer program"},
+    database:{cls:"b-navy",label:"Search & discount"}
+  };
+  // Status is always written out in words; the dot is decoration only.
+  var FUND_STATUS = {
+    open:{cls:"b-green",label:"Fund open"},
+    verify:{cls:"b-amber",label:"Verify availability"},
+    closed:{cls:"b-red",label:"Currently closed"}
+  };
+  function typePill(p){ var t=TYPE[p.type]; return '<span class="rx-pill '+t.cls+'">'+t.label.replace("&","&amp;")+'</span>'; }
+  function statusPill(p){ return (p.status&&FUND_STATUS[p.status])?'<span class="rx-pill '+FUND_STATUS[p.status].cls+'"><span class="rx-dot" aria-hidden="true"></span>'+FUND_STATUS[p.status].label+'</span>':''; }
+  var TYPEFILTER = { government:"government", foundation:"foundation", manufacturer:"manufacturer", database:"database" };
+  var TYPEORDER = { government:0, foundation:1, manufacturer:2, database:3 };
+
+  // Build a drug -> {conditions, mfr id} index from the manufacturer programs, plus
+  // common drugs whose disease should surface foundations even without a maker match.
+  var DRUG_INDEX = {};
+  function indexDrug(name, conds, mfrId){
+    var k = name.toLowerCase();
+    if(!DRUG_INDEX[k]) DRUG_INDEX[k] = {name:name, conditions:[], mfr:[]};
+    conds.forEach(function(c){ if(DRUG_INDEX[k].conditions.indexOf(c)===-1) DRUG_INDEX[k].conditions.push(c); });
+    if(mfrId && DRUG_INDEX[k].mfr.indexOf(mfrId)===-1) DRUG_INDEX[k].mfr.push(mfrId);
+  }
+  PROGRAMS.forEach(function(p){
+    if(p.type==="manufacturer" && p.drugs){
+      var conds = p.conditions.filter(function(c){return c!=="any";});
+      p.drugs.forEach(function(d){ indexDrug(d, conds, p.id); });
+    }
+  });
+
+  // --- elements ---
+  var searchEl=document.getElementById("drug-search");
+  var searchBtn=document.getElementById("rx-search-btn");
+  var condEl=document.getElementById("cond-filter");
+  var typeWrap=document.getElementById("type-filter");
+  var typeChips=typeWrap.querySelectorAll(".rx-chip");
+  var typeFilterValue="all";
+  var clearBtn=document.getElementById("rx-clear");
+  var resultsEl=document.getElementById("rx-results");
+  var gridEl=document.getElementById("ce-grid");
+  var countEl=document.getElementById("ce-count");
+  var datalist=document.getElementById("drug-names");
+  var modal=document.getElementById("prog-modal");
+  var panel=document.getElementById("modal-panel");
+
+  // populate condition dropdown
+  condEl.innerHTML='<option value="all">Any condition</option>'+
+    CONDITIONS.map(function(c){return '<option value="'+c.key+'">'+c.label+'</option>';}).join("");
+
+  // populate datalist with known drug names: researched records first, then
+  // any legacy manufacturer-program drugs not already covered by a record.
+  (function(){
+    var seen={}, opts=[];
+    RECORDS.forEach(function(r){ seen[r.brand.toLowerCase()]=1; opts.push(r.brand); });
+    Object.keys(DRUG_INDEX).forEach(function(k){ if(!seen[k]) opts.push(DRUG_INDEX[k].name); });
+    datalist.innerHTML=opts.sort().map(function(n){return '<option value="'+n+'"></option>';}).join("");
+  })();
+
+  function condsForQuery(q){
+    if(!q) return null;
+    var entry=DRUG_INDEX[q];
+    if(entry) return {conditions:entry.conditions, mfr:entry.mfr, name:entry.name};
+    // partial match (e.g. "eliq")
+    var keys=Object.keys(DRUG_INDEX);
+    for(var i=0;i<keys.length;i++){
+      if(keys[i].indexOf(q)!==-1){ var e=DRUG_INDEX[keys[i]]; return {conditions:e.conditions, mfr:e.mfr, name:e.name}; }
+    }
+    return {conditions:[], mfr:[], name:null};
+  }
+
+  function programMatches(p, q, info, cond, typeFilter){
+    if(typeFilter!=="all" && TYPEFILTER[p.type]!==typeFilter) return false;
+
+    // Condition dropdown
+    if(cond!=="all"){
+      if(p.conditions.indexOf("any")===-1 && p.conditions.indexOf(cond)===-1) return false;
+    }
+
+    if(!q) return true;
+
+    // Drug search: include universal programs, foundations matching the drug's
+    // condition, and the specific manufacturer program(s) for that drug.
+    if(p.conditions.indexOf("any")!==-1) return true;            // Extra Help, NeedyMeds, etc.
+    if(info.mfr && info.mfr.indexOf(p.id)!==-1) return true;      // exact maker
+    if(p.type==="manufacturer") {                                // other makers only if they list the drug
+      return p.drugs && p.drugs.some(function(d){return d.toLowerCase().indexOf(q)!==-1;});
+    }
+    // foundations: match if the drug's condition overlaps the fund's conditions
+    if(info.conditions && info.conditions.length){
+      return info.conditions.some(function(c){return p.conditions.indexOf(c)!==-1;});
+    }
+    return false;
+  }
+
+  function render(){
+    var q=searchEl.value.trim().toLowerCase();
+    var cond=condEl.value;
+    var typeFilter=typeFilterValue;
+    clearBtn.hidden = !(q || cond!=="all" || typeFilter!=="all");
+
+    // Researched medication? Answer with its record guide (precedence).
+    var rec = recordForSearch(q);
+    if(rec){
+      countEl.textContent="We have a researched assistance guide for "+rec.brand+".";
+      gridEl.innerHTML=
+        '<div class="rx-prog rx-record">'+
+          '<div class="rx-prog-badges"><span class="rx-pill b-green"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Researched guide</span></div>'+
+          '<h3>'+rec.brand+' ('+rec.generic+') — assistance &amp; grants guide</h3>'+
+          '<p class="rx-tagline">'+rec.categories.join(" · ")+'. Every manufacturer, charity and Medicare route for '+rec.brand+
+          ', each checked on its official source &mdash; '+rec.open+' of '+rec.programs+' programs were accepting applications when verified in '+rec.verified+'.</p>'+
+          '<a class="view" href="/'+rec.slug+'-assistance-program">'+
+          'Open the '+rec.brand+' assistance guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>'+
+        '</div>';
+      return;
+    }
+
+    var info=condsForQuery(q) || {conditions:[],mfr:[],name:null};
+
+    var list=PROGRAMS.filter(function(p){return programMatches(p,q,info,cond,typeFilter);})
+                     .sort(function(a,b){
+                       var d=TYPEORDER[a.type]-TYPEORDER[b.type];
+                       return d!==0?d:a.name.localeCompare(b.name);
+                     });
+
+    var label=q?(info.name||searchEl.value.trim()):"";
+    if(q && label){
+      countEl.textContent="Showing "+list.length+" program"+(list.length===1?"":"s")+" that may help with "+label+".";
+    } else {
+      countEl.textContent="Showing "+list.length+" of "+PROGRAMS.length+" assistance programs.";
+    }
+
+    if(!list.length){
+      gridEl.innerHTML='<div class="rx-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>'+
+        '<h3>No matching programs found.</h3>'+
+        '<p>No programs match that search. Try the medication\'s brand name, broaden the filters, or <a href="sms:14352925548?body=Hi%20Bret%2C%20can%20you%20help%20me%20find%20assistance%20for%20a%20medication%3F">text us the drug name &rarr;</a></p>'+
+        '<button type="button" class="rx-btn rx-btn-blue" data-clear><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Clear filters</button></div>';
+      return;
+    }
+
+    gridEl.innerHTML=list.map(function(p){
+      return '<article class="rx-prog">'+
+        '<div class="rx-prog-badges">'+typePill(p)+statusPill(p)+'</div>'+
+        '<h3>'+p.name+'</h3>'+
+        '<p class="rx-tagline">'+p.tagline+'</p>'+
+        '<p class="rx-elig"><strong>Who may qualify:</strong> '+p.eligibility+'</p>'+
+        '<button type="button" class="view" data-id="'+p.id+'" aria-haspopup="dialog">View details &amp; apply <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>'+
+        '</article>';
+    }).join("");
+  }
+
+  function progById(id){ for(var i=0;i<PROGRAMS.length;i++){ if(PROGRAMS[i].id===id) return PROGRAMS[i]; } return null; }
+
+  // Short "Typical assistance" line. Uses an explicit override when set, otherwise
+  // derives a sensible default by program type — naming the searched drug for makers.
+  function typicalLine(p, drugName){
+    if(p.typical) return p.typical;
+    if(p.type==="government") return "May lower or eliminate your Part D premium, deductible, and copays.";
+    if(p.type==="foundation") return "May cover copays and coinsurance for a qualifying diagnosis.";
+    if(p.type==="database") return "Free search to find programs for your specific medications.";
+    if(p.type==="manufacturer"){
+      var drug=null;
+      if(drugName && p.drugs){
+        var q=drugName.toLowerCase();
+        for(var i=0;i<p.drugs.length;i++){ if(p.drugs[i].toLowerCase().indexOf(q)!==-1){ drug=p.drugs[i]; break; } }
+      }
+      return "May provide "+(drug||"your medication")+" at no cost if you qualify.";
+    }
+    return "";
+  }
+
+  var lastFocus=null;
+  function openModal(p){
+    var typical=typicalLine(p, searchEl.value.trim());
+    var condText = p.conditions.indexOf("any")!==-1
+      ? "Any condition"
+      : p.conditions.map(function(c){return CONDLABEL[c]||c;}).join(", ");
+    var drugLine = (p.drugs && p.drugs.length)
+      ? '<div class="m-sec"><h4>Medications it may cover</h4><p>'+p.drugs.join(", ")+'</p></div>'
+      : '';
+    var phoneBtn = p.phone
+      ? '<a class="rx-btn rx-btn-soft" href="tel:'+p.phone.replace(/[^0-9]/g,"")+'"><i class="fa-solid fa-phone" aria-hidden="true"></i> '+p.phone+'</a>'
+      : '';
+
+    panel.innerHTML=
+      '<button type="button" class="rx-modal-close" data-close aria-label="Close">&times;</button>'+
+      '<h2>'+p.name+'</h2>'+
+      '<p class="m-sub">'+typePill(p)+(p.status?statusPill(p):'')+'</p>'+
+      '<div class="m-typical"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Typical assistance: '+typical+'</span></div>'+
+      '<div class="m-sec"><h4>What it helps with</h4><p>'+p.helps+'</p></div>'+
+      '<div class="m-sec"><h4>Who may qualify</h4><p>'+p.eligibility+'</p></div>'+
+      '<div class="m-sec"><h4>Conditions covered</h4><p>'+condText+'</p></div>'+
+      drugLine+
+      '<div class="m-actions">'+
+        '<a class="rx-btn rx-btn-blue" href="'+p.url+'" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> '+(p.urlLabel||"Visit program")+'</a>'+
+        phoneBtn+
+        '<a class="rx-btn rx-btn-soft" href="sms:14352925548?body=Hi%20Bret%2C%20can%20you%20help%20me%20apply%20for%20'+encodeURIComponent(p.name)+'%3F"><i class="fa-solid fa-comment-sms" aria-hidden="true"></i> Ask Bret to help me apply</a>'+
+      '</div>';
+    lastFocus=document.activeElement;
+    modal.setAttribute("aria-label", p.name+" — program details");
+    modal.classList.add("open");
+    document.body.style.overflow="hidden";
+    var c=panel.querySelector(".rx-modal-close"); if(c) c.focus();
+  }
+  function closeModal(){
+    modal.classList.remove("open");document.body.style.overflow="";
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  // Keep Tab inside the open dialog.
+  modal.addEventListener("keydown",function(e){
+    if(e.key!=="Tab") return;
+    var f=panel.querySelectorAll("a[href],button");
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  });
+
+  function clearFilters(){
+    searchEl.value=""; condEl.value="all"; setType("all"); render();
+  }
+  function setType(v){
+    typeFilterValue=v;
+    typeChips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-type")===v ? "true":"false"); });
+  }
+
+  function onViewClick(e){
+    var btn=e.target.closest("[data-id]");
+    if(btn){ var p=progById(btn.getAttribute("data-id")); if(p) openModal(p); }
+  }
+  gridEl.addEventListener("click",function(e){
+    if(e.target.closest("[data-clear]")){ clearFilters(); searchEl.focus(); return; }
+    onViewClick(e);
+  });
+  modal.addEventListener("click",function(e){ if(e.target.closest("[data-close]")) closeModal(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && modal.classList.contains("open")) closeModal(); });
+
+  function showResults(){
+    var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("rx-finder").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  }
+  document.querySelectorAll(".rx-try .chip").forEach(function(c){
+    c.addEventListener("click",function(){ searchEl.value=c.textContent; render(); showResults(); });
+  });
+
+  searchEl.addEventListener("input",render);
+  // Enter opens the researched guide directly when the query names one;
+  // otherwise it just re-runs the filter. (No blur/change navigation — a
+  // text input's "change" fires on blur too, which would surprise-navigate.)
+  searchEl.addEventListener("keydown",function(e){
+    if(e.key!=="Enter") return;
+    e.preventDefault();
+    var rec=recordForSearch(searchEl.value.trim().toLowerCase());
+    if(rec){ window.location.href="/"+rec.slug+"-assistance-program"; return; }
+    render(); showResults();
+  });
+  searchBtn.addEventListener("click",function(){ render(); showResults(); });
+  condEl.addEventListener("change",render);
+  typeChips.forEach(function(c){
+    c.addEventListener("click",function(){ setType(c.getAttribute("data-type")); render(); });
+  });
+  clearBtn.addEventListener("click",function(){ clearFilters(); });
+  render();
+
+  /* ============================================================
+     ELIGIBILITY ESTIMATOR — rough, income-only screening.
+     Government-program limits use the live site figures (window.MEDICARE_FIGURES);
+     PAP/foundation flags use % of the federal poverty level.
+     ============================================================ */
+  var FPL_BASE=[0,15650,21150,26650,32150,37650,43150,48650,54150]; // 2025 federal poverty guidelines (48 states + DC) — verify annually
+  var FPL_ADD=5500, FPL_YEAR="2025";
+  function fplFor(size){ return size<=8 ? FPL_BASE[size] : FPL_BASE[8]+FPL_ADD*(size-8); }
+
+  var estGo=document.getElementById("est-go");
+  if(estGo){
+    var estStatus=document.getElementById("est-status");
+    var estHouse=document.getElementById("est-house");
+    var estIncome=document.getElementById("est-income");
+    var estCost=document.getElementById("est-cost");
+    var estResult=document.getElementById("est-result");
+
+    // The label says in words what the colour and icon say, so the result
+    // never depends on colour alone.
+    var EST_LABEL={
+      yes:{cls:"b-green",text:"May qualify"},
+      maybe:{cls:"b-amber",text:"Worth checking"},
+      no:{cls:"b-navy",text:"May not qualify"}
+    };
+    function estRow(state,title,text){
+      var ico=state==="yes"?'<i class="fa-solid fa-check" aria-hidden="true"></i>':state==="maybe"?'<i class="fa-solid fa-circle-question" aria-hidden="true"></i>':'<i class="fa-solid fa-minus" aria-hidden="true"></i>';
+      return '<div class="rx-est-row '+state+'"><div class="ico '+state+'">'+ico+'</div><div><h4>'+title+' <span class="rx-pill '+EST_LABEL[state].cls+'">'+EST_LABEL[state].text+'</span></h4><p>'+text+'</p></div></div>';
+    }
+    function estTier(pct,strong,maybe){ return pct<=strong?"yes":pct<=maybe?"maybe":"no"; }
+    function estTierText(state){ return state==="yes"?"You likely qualify based on income.":state==="maybe"?"You may qualify — worth applying.":"Your income is likely above the typical limit, but rules vary."; }
+
+    estGo.addEventListener("click",function(){
+      var size=parseInt(estHouse.value,10)||1;
+      var income=parseFloat((estIncome.value||"").replace(/[^0-9.]/g,""));
+      if(!income || income<0){
+        estIncome.setAttribute("aria-invalid","true");
+        estResult.innerHTML='<div class="rx-note" role="alert" style="margin-top:0"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Enter your annual household income to see an estimate.</div>';
+        estResult.classList.add("show"); estIncome.focus(); return;
+      }
+      estIncome.removeAttribute("aria-invalid");
+      var status=estStatus.value;
+      var fpl=fplFor(size);
+      var pct=income/fpl*100;
+      var monthly=income/12;
+
+      var html="";
+      var eh=estTier(pct,150,160);
+      html+=estRow(eh,"Medicare Extra Help (Part D)",estTierText(eh)+" Extra Help can erase most Part D drug costs.");
+
+      var mspState="no", mspText="Income may be above the limit, but resource rules vary — worth checking.";
+      if(FIGURES && FIGURES.medicareSavingsPrograms){
+        var k=status==="married"?"couple":"individual";
+        var msp=FIGURES.medicareSavingsPrograms;
+        if(monthly<=msp.qmb[k]){ mspState="yes"; mspText="You may qualify for QMB — the most generous level, which also pays your Part B premium."; }
+        else if(monthly<=msp.slmb[k]){ mspState="yes"; mspText="You may qualify for SLMB, which pays your Part B premium and unlocks Extra Help."; }
+        else if(monthly<=msp.qi[k]){ mspState="maybe"; mspText="You may qualify for QI, which pays your Part B premium and unlocks Extra Help."; }
+      }
+      html+=estRow(mspState,"Medicare Savings Programs",mspText);
+
+      var pap=estTier(pct,300,400);
+      html+=estRow(pap,"Manufacturer Patient Assistance",estTierText(pap)+" These provide brand-name drugs free or at low cost.");
+
+      var fnd=estTier(pct,400,500);
+      html+=estRow(fnd,"Foundation Grants",estTierText(fnd)+" Available when a fund is open for your diagnosis.");
+
+      var costVal=parseInt(estCost.value,10)||0;
+      var costNote = costVal>=600 ? " With high monthly drug costs, the $2,000 yearly Part D cap matters a lot — ask about the Medicare Prescription Payment Plan to spread payments over the year." : "";
+
+      estResult.innerHTML=
+        '<div class="rx-result-head">Your income is about '+Math.round(pct)+'% of the federal poverty level (household of '+size+').</div>'+
+        html+
+        '<div class="rx-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> This is a rough, income-only screening based on '+FPL_YEAR+' federal poverty guidelines. Real eligibility also depends on your assets and resources, your specific diagnosis, and whether a fund is currently open.'+costNote+'</div>'+
+        '<div class="rx-est-cta">'+
+          '<a class="rx-btn rx-btn-blue" href="sms:14352925548?body=Hi%20Bret%2C%20can%20you%20help%20me%20apply%20for%20drug%20assistance%3F"><i class="fa-solid fa-comment-sms" aria-hidden="true"></i> Text Bret to help me apply</a>'+
+          '<a class="rx-btn rx-btn-soft" href="tel:4352925548"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call (435) 292-5548</a>'+
+        '</div>';
+      estResult.classList.add("show");
+    });
+  }
+
+  /* ---- Foundation fund status (manually maintained via the `status` field) ---- */
+  var fundStatusEl=document.getElementById("fund-status");
+  if(fundStatusEl){
+    var foundations=PROGRAMS.filter(function(p){return p.type==="foundation" && p.status;});
+    fundStatusEl.innerHTML=foundations.map(function(p){
+      var conds = p.conditions.indexOf("any")!==-1 ? "Any condition" : p.conditions.map(function(c){return CONDLABEL[c]||c;}).join(" · ");
+      return '<div class="rx-fund"><div>'+
+        '<h3><a href="'+p.url+'" target="_blank" rel="noopener">'+p.name+' <span class="rx-sr">(opens in a new tab)</span></a></h3>'+
+        '<p class="rx-fund-conds">'+conds+'</p>'+
+        '<button type="button" class="rx-fund-more" data-id="'+p.id+'" aria-haspopup="dialog">Program details</button>'+
+        '</div>'+statusPill(p)+'</div>';
+    }).join("");
+    fundStatusEl.addEventListener("click",onViewClick);
+  }
+
+  /* ---- Document checklist: tick, count, reset. Nothing is stored. ---- */
+  var docBoxes=document.querySelectorAll(".rx-checklist input");
+  var docProgress=document.getElementById("rx-doc-progress");
+  var docBar=document.getElementById("rx-doc-bar");
+  function updateDocs(){
+    var n=0; docBoxes.forEach(function(b){ if(b.checked) n++; });
+    docProgress.innerHTML='Checklist <span>'+n+' of '+docBoxes.length+'</span>';
+    docBar.style.width=(docBoxes.length?Math.round(n/docBoxes.length*100):0)+"%";
+  }
+  docBoxes.forEach(function(b){ b.addEventListener("change",updateDocs); });
+  var docReset=document.getElementById("rx-doc-reset");
+  if(docReset){ docReset.addEventListener("click",function(){ docBoxes.forEach(function(b){ b.checked=false; }); updateDocs(); }); }
+  updateDocs();
+
+  /* ---- Printable checklist ---- */
+  var printBtn=document.getElementById("print-btn");
+  if(printBtn){ printBtn.addEventListener("click",function(){ window.print(); }); }
+
+  /* ---- Medication directory: filter + expand/collapse ----
+     Every link is in the HTML; this only shows and hides. */
+  var dirQ=document.getElementById("rx-dir-q");
+  var dirToggle=document.getElementById("rx-dir-toggle");
+  var dirStatus=document.getElementById("rx-dir-status");
+  var dirGroups=document.querySelectorAll("[data-group]");
+  function setAll(open){
+    dirGroups.forEach(function(g){ g.open=open; });
+    dirToggle.setAttribute("aria-expanded",open?"true":"false");
+    dirToggle.textContent=open?"Collapse all":"Expand all";
+  }
+  if(dirToggle){ dirToggle.addEventListener("click",function(){ setAll(dirToggle.getAttribute("aria-expanded")!=="true"); }); }
+  if(dirQ){
+    dirQ.addEventListener("input",function(){
+      var q=dirQ.value.trim().toLowerCase(), total=0;
+      dirGroups.forEach(function(g){
+        var shown=0;
+        g.querySelectorAll("[data-med]").forEach(function(li){
+          var hit=!q || li.getAttribute("data-med").indexOf(q)!==-1;
+          li.hidden=!hit; if(hit) shown++;
+        });
+        g.hidden = shown===0;
+        if(q) g.open = shown>0;
+        total+=shown;
+      });
+      if(!q){ dirStatus.textContent=""; setAll(false); return; }
+      dirStatus.textContent = total ? total+" matching guide link"+(total===1?"":"s") : "No guides match that name.";
+    });
+  }
+  // Arriving on a link to the directory opens it so the list is visible.
+  if(location.hash==="#all-medications") setAll(true);
+})();
+  </script>
+</MainLayout>
