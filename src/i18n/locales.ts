@@ -92,7 +92,7 @@ export const strings = {
     'header.reviewLabel': 'Review us on Google',
     'header.reviewAria': 'Review us on Google (opens in a new tab)',
     // Footer
-    'footer.blurb': 'Trusted local Medicare education and guidance for Utah families. Based in Alpine, serving the entire state.',
+    'footer.blurb': 'Trusted Medicare education and guidance from a licensed agent. Based in Alpine, Utah; licensed in Utah, Arizona, Colorado, Idaho, Nevada, and Wyoming.',
     'footer.plansHeading': 'Plans',
     'footer.resourcesHeading': 'Resources',
     'footer.contactHeading': 'Contact',
@@ -178,7 +178,7 @@ export const strings = {
     'header.menuAria': 'Abrir o cerrar el menú',
     'header.reviewLabel': 'Califíquenos en Google',
     'header.reviewAria': 'Califíquenos en Google (se abre en una pestaña nueva)',
-    'footer.blurb': 'Educación y orientación local de confianza sobre Medicare para las familias de Utah. Con sede en Alpine, sirviendo a todo el estado.',
+    'footer.blurb': 'Educación y orientación de confianza sobre Medicare de un agente con licencia. Con sede en Alpine, Utah; con licencia en Utah, Arizona, Colorado, Idaho, Nevada y Wyoming.',
     'footer.plansHeading': 'Planes',
     'footer.resourcesHeading': 'Recursos',
     'footer.contactHeading': 'Contacto',

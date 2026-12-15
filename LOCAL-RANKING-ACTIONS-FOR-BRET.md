@@ -28,8 +28,9 @@ Go to google.com/business, open "Alta Medicare", choose Edit profile.
 - **Primary category:** change from "Insurance broker" to **Health insurance agency**. Every
   business now showing in the map for "Medicare agent" in both counties uses that category.
   Keep "Insurance broker" and add "Insurance agency" as additional categories.
-- **Service area:** add **Utah County** and **Salt Lake County** by name (plus any others you
-  actively serve). Do not add a second profile or a second address.
+- **Service area:** add **Utah County** and **Salt Lake County** by name, then the states you
+  are licensed in (Utah, Arizona, Colorado, Idaho, Nevada, Wyoming). The counties help you
+  show up locally; the states tell clients you are not a two-county agency. Do not add a second profile or a second address.
 - **Phone and hours:** set to the ones you chose in step 1.
 - **Services:** add each of these as a service: Medicare Advantage plans, Medicare
   Supplement (Medigap) plans, Medicare Part D prescription drug plans, Turning 65 Medicare
@@ -37,7 +38,8 @@ Go to google.com/business, open "Alta Medicare", choose Edit profile.
 - **Description:** paste this (edit anything that is not accurate):
 
 > AltaMedicare is an independent Medicare agency in Alpine, Utah, founded by licensed agent
-> Bret Swope. We help people in Utah County and Salt Lake County understand Medicare and
+> Bret Swope, licensed in Utah, Arizona, Colorado, Idaho, Nevada, and Wyoming. We help people
+> in Utah County, Salt Lake County, and across those six states understand Medicare and
 > compare Medicare Advantage, Medicare Supplement (Medigap), and Part D prescription drug
 > plans. Consultations are free and there is never any pressure: we look at your doctors,
 > your prescriptions, and your budget, explain the trade-offs in plain English, and help you

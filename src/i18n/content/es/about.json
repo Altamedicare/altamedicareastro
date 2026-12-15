@@ -3,7 +3,7 @@
   "__note": "MASTER content for /about.html, extracted losslessly from src/pages/about.astro (extraction spike). HTML-bearing strings are stored verbatim (entities included) and rendered via set:html. {phone} is interpolated from consts.ts PHONE_DISPLAY (§6.8 — numbers never live in translatable copy).",
   "page": {
     "title": "Acerca de Bret Swope | AltaMedicare",
-    "description": "Conozca a Bret Swope, fundador de AltaMedicare y guía de Medicare con licencia en Utah. Ayuda educativa con Medicare, sin presión, desde Alpine y para todo Utah."
+    "description": "Conozca a Bret Swope, fundador de AltaMedicare y agente de Medicare con licencia. Ayuda educativa con Medicare, sin presión, desde Alpine, Utah. Con licencia en Utah, Arizona, Colorado, Idaho, Nevada y Wyoming."
   },
   "breadcrumbHtml": "<a href=\"index.html\">Inicio</a> &nbsp;&rsaquo;&nbsp; Acerca de Bret",
   "header": {

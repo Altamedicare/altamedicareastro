@@ -255,6 +255,13 @@ const webSite = {
             <a href={href(tool.__href)} title={tool.title}>{tool.label}</a>
           ))}
         </div>
+        {/* Primary-market county guides, in the hero so they are prominent
+            links and not only a mid-page/footer mention. */}
+        <div class="hero-tools hero-counties">
+          <span class="hero-tools-label">{t('home.countyLead', lang)}</span>
+          <a href={href(hubHref(UTAH_COUNTY))}>{UTAH_COUNTY.name}</a>
+          <a href={href(hubHref(SALT_LAKE_COUNTY))}>{SALT_LAKE_COUNTY.name}</a>
+        </div>
       </div>
     </div>
   </div>

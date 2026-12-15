@@ -2,8 +2,8 @@
   "__translation_note": "AI-translated from en/index.json by scripts/translate.js (model claude-opus-4-8) using src/i18n/glossary.json (CMS es.medicare.gov terminology). Machine-generated — pending human spot-check. Do not hand-edit copy here; fix the English master or pin the term in the glossary, then re-run npm run translate.",
   "__note": "MASTER content for the homepage (/), extracted losslessly from src/pages/index.astro. Keys prefixed __ are functional data (YouTube ids, transcript slugs, img classes, search seeds) — the engine never translates them. sms:/mailto: prefilled bodies stay in the component (protocol-href boundary). Entity-bearing strings are stored as real Unicode; the 3-diff tag comparator normalizes entities (glyph bar).",
   "page": {
-    "title": "AltaMedicare | Agente de Medicare en Utah County y Salt Lake County",
-    "description": "Agente de Medicare con licencia en Alpine, Utah, que ayuda a los residentes de Utah County y Salt Lake County a comparar Medicare Advantage, Medigap y la Parte D. Orientación gratuita y sin presión."
+    "title": "Agente de Medicare en Utah | Con licencia en 6 estados | AltaMedicare",
+    "description": "Agente de Medicare en Utah con sede en Alpine, que ayuda a Utah County, Salt Lake County y a familias de todo el estado a comparar planes. También con licencia en Arizona, Colorado, Idaho, Nevada y Wyoming."
   },
   "hero": {
     "h1": "Orientación Sencilla sobre Medicare",
@@ -26,7 +26,7 @@
         "span": "de planes imparciales"
       }
     ],
-    "subhead": "Ayudamos a los residentes de Alpine y de Utah a entender Medicare, reducir los\n        costos de sus medicamentos recetados y tomar decisiones de salud con confianza.",
+    "subhead": "Ayudamos a las familias de Utah a entender Medicare, reducir los\n        costos de sus medicamentos recetados y tomar decisiones de salud con confianza.",
     "mobileTagline": "Orientación sencilla sobre Medicare",
     "scheduleLabel": "Programe una Consulta Gratuita",
     "drugLabel": "Consulte los Costos de sus Medicamentos",

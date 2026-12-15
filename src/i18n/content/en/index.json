@@ -1,8 +1,8 @@
 {
   "__note": "MASTER content for the homepage (/), extracted losslessly from src/pages/index.astro. Keys prefixed __ are functional data (YouTube ids, transcript slugs, img classes, search seeds) — the engine never translates them. sms:/mailto: prefilled bodies stay in the component (protocol-href boundary). Entity-bearing strings are stored as real Unicode; the 3-diff tag comparator normalizes entities (glyph bar).",
   "page": {
-    "title": "AltaMedicare | Medicare Agent in Utah County & Salt Lake County",
-    "description": "Licensed Medicare agent in Alpine, Utah, helping Utah County and Salt Lake County residents compare Medicare Advantage, Medigap, and Part D. Free, no-pressure guidance."
+    "title": "Medicare Agent in Utah | Licensed in 6 States | AltaMedicare",
+    "description": "Utah Medicare agent based in Alpine, helping Utah County, Salt Lake County, and families statewide compare plans. Also licensed in Arizona, Colorado, Idaho, Nevada, and Wyoming."
   },
   "hero": {
     "h1": "Simple Medicare Guidance",
@@ -16,7 +16,7 @@
       { "strong": "Lower", "span": "Prescription Costs" },
       { "strong": "Unbiased", "span": "Plan Comparisons" }
     ],
-    "subhead": "Helping Alpine and Utah residents understand Medicare, lower prescription\n        costs, and make confident healthcare decisions.",
+    "subhead": "Helping Utah families understand Medicare, lower prescription\n        costs, and make confident healthcare decisions.",
     "mobileTagline": "Simple Medicare guidance",
     "scheduleLabel": "Schedule Free Consultation",
     "drugLabel": "Check Prescription Costs",

@@ -2671,6 +2671,8 @@ section {
 @media (max-width: 768px) {
   .search-examples,
   .hero-tools { display: none; }
+  /* County guides stay visible on phones: primary-market links. */
+  .hero-tools.hero-counties { display: flex; flex-wrap: wrap; }
 }
 
 /* ---------- HOME HERO — SPLIT LAYOUT (portrait + content over the Teton photo) ----------

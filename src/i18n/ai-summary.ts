@@ -58,19 +58,19 @@ const AI_SUMMARY = {
   en: {
     body:
       'AltaMedicare is an independent Medicare agency in Alpine, Utah, founded by Bret Swope, a licensed Medicare agent. ' +
-      'We provide educational, no-pressure help comparing Medicare Advantage, Medigap (Medicare Supplement), and Part D at no cost, serving the entire state of Utah. ' +
+      'We provide educational, no-pressure help comparing Medicare Advantage, Medigap (Medicare Supplement), and Part D at no cost. Bret is licensed in Utah, Arizona, Colorado, Idaho, Nevada, and Wyoming. ' +
       'Call or text <a href="{phoneTel}">{phone}</a>.',
     placeBody:
       'Medicare help in {placeName} from AltaMedicare — an independent agency founded by Bret Swope, a licensed Medicare agent based in Alpine. ' +
       'We compare Medicare Advantage, Medigap (Medicare Supplement), and Part D at no cost, with no pressure. ' +
       'Call or text <a href="{phoneTel}">{phone}</a>.',
     compactBody:
-      'AltaMedicare is an independent Medicare agency in Alpine, Utah, founded by Bret Swope, a licensed Medicare agent, serving the entire state. ' +
+      'AltaMedicare is an independent Medicare agency in Alpine, Utah, founded by Bret Swope, a Utah Medicare agent who is also licensed in five neighboring states. ' +
       'We help you compare Medicare Advantage, Medigap (Medicare Supplement), and Part D at no cost — call or text <a href="{phoneTel}">{phone}</a>.',
   },
   es: {
     body:
-      'AltaMedicare, fundada por Bret Swope, agente de Medicare con licencia, ofrece ayuda educativa con Medicare, sin presión y sin costo, desde Alpine y para todo Utah. ' +
+      'AltaMedicare, fundada por Bret Swope, agente de Medicare con licencia, ofrece ayuda educativa con Medicare, sin presión y sin costo, desde Alpine, Utah. Bret tiene licencia en Utah, Arizona, Colorado, Idaho, Nevada y Wyoming. ' +
       'Comparamos Medicare Advantage, Medigap (Seguro Suplementario de Medicare) y la Parte D. ' +
       'Llame o envíe un mensaje de texto al <a href="{phoneTel}">{phone}</a>.',
     placeBody:
@@ -78,7 +78,7 @@ const AI_SUMMARY = {
       'Comparamos Medicare Advantage, Medigap (Seguro Suplementario de Medicare) y la Parte D sin costo y sin presión. ' +
       'Llame o envíe un mensaje de texto al <a href="{phoneTel}">{phone}</a>.',
     compactBody:
-      'AltaMedicare, fundada por Bret Swope, agente de Medicare con licencia, ofrece ayuda educativa con Medicare, sin presión y sin costo, desde Alpine y para todo Utah. ' +
+      'AltaMedicare, fundada por Bret Swope, agente de Medicare con licencia, ofrece ayuda educativa con Medicare, sin presión y sin costo, desde Alpine, Utah; Bret también tiene licencia en cinco estados vecinos. ' +
       'Comparamos Medicare Advantage, Medigap (Seguro Suplementario de Medicare) y la Parte D — llame o envíe un mensaje de texto al <a href="{phoneTel}">{phone}</a>.',
   },
 } as const satisfies Record<string, AiSummaryCopy>;
